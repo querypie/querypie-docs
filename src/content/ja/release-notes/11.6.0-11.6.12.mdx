@@ -1,9 +1,66 @@
 ---
-title: '11.6.0 ~ 11.6.11'
-confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1924891357/11.6.0+~+11.6.11'
+title: '11.6.0 ~ 11.6.12'
+confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1924891357/11.6.0+~+11.6.12'
 ---
 
-# 11.6.0 ~ 11.6.11
+# 11.6.0 ~ 11.6.12
+
+### QueryPie 11.6.12 Release
+
+2026年11月30日
+
+**New Feature**
+
+* [DAC] Connection と Privilege Type の組み合わせを Preset として管理し、DB Access Request に適用する Access Preset 機能を追加
+* [DAC] Privilege Type ごとにアクセス可能なユーザー・グループを指定し、Workflow の表示範囲を制限する機能を追加
+* [DAC] Advanced Ledger Management 機能を追加: Ledger SQL Request Workflow で変更対象のテーブル・カラムと変更データの Preview を提供し、SR・事後承認の理由入力と Ledger 専用メニュー・権限をサポート
+* [DAC] Ledger Status 監査レポートを新たに提供し、Report・Audit Export 項目を拡張
+* [DAC] External API v2 で DB Access Request(Manual HOST・SCHEMA)と SQL Export Request を申請できるよう対応
+* [DAC] External API v3 で Access Preset の作成・修正と HOST Item 管理 API を提供
+* [DAC] Cloud DB Connection に DynamoDB Table Tag Filter を追加し、タグ条件でテーブルのアクセス範囲を制限
+* [DAC] DynamoDB proxy をサポート (AWS CLI・SDK、DataGrip など DynamoDB HTTP API を使用するクライアント接続用)
+* [DAC] Workflow Configuration を General・DAC ドメイン別に分離し、ドメイン別の Admin Role 権限を追加
+* [SAC] qpctl にアクセス可能な SAC サーバー一覧を照会・検索する `qpctl server list` コマンドを追加
+
+**Improvement**
+
+* [共通] グループ削除リクエストの処理中に確認ダイアログが先に閉じ、削除が進行したかどうかを確認できなかった問題を修正
+* [共通] Multi Agent の旧バージョンアプリ実行時に QPM-0016 エラーでホスト選択・登録と設定初期化がすべてブロックされる問題を修正
+* [共通] Multi Agent でサーバーモニタリングダンプページを再ログインなしで開けるよう改善
+* [共通] Multi Agent で下位バージョンのエージェントでホストを登録する際、エージェントダウンロードページへ移動するよう改善
+* [共通] SCIM ユーザー一覧のレスポンス形式が SCIM 規格に合致せず、Okta 連携で既存ユーザーが見つからない問題を修正
+* [共通] General 設定画面で User Timeline 項目をページ下部へ移動
+* [共通] 認証なしで Engine 内部 RPC を呼び出し、接続設定と資格情報を照会できる脆弱性に対応
+* [共通] NGINX CVE-2026-15176・CVE-2026-42945 対応のため Alpine 3.24.3 および NGINX 1.30.6 へアップグレード
+* [共通] NGINX 設定ディレクトリ・ファイルの権限を強化し、デフォルトのエラーページを実際の HTML ファイルとして提供
+* [共通] Multi Agent で SQLGate for Oracle 10.3.4.1 の署名者(QueryPie Inc.)を許可するよう修正
+* [共通] Multi Agent で SQLGate for Oracle のパス探索に失敗した際に DBeaver 案内ポップアップが表示される問題を修正
+* [共通] Multi Agent で共用 SOCKS ポートがサーバー Proxy ポート範囲と衝突する場合、Settings &gt; Databases &gt; Change Port でポートを変更できるよう改善
+* [共通] Activity Log Preview・Export で関連ログ UUID を行ごとに展開する代わりに requestId を出力するよう変更し、大量照会時のメモリ使用量を削減するとともに、同一時刻のログがページ境界で欠落する問題を修正
+* [DAC] MySQL SSL Configuration の Verify CA・Verify Identity モードで、登録した CA でサーバー証明書を検証していなかった問題を修正
+* [DAC] DML Snapshot 使用時に QSI 照会元キャッシュがセッション終了まで残り、一時ディスクが満杯になる問題を修正
+* [DAC] Unmasking Request の期間変更再申請時に、使用期間が重複していなくても PolicyException already exists エラーが発生する問題を修正
+* [DAC] DynamoDB Document のネストした Key を WHERE 句でフィルタリングすると結果が 0 件で返される問題を修正
+* [DAC] ClickHouse の配列型カラム照会時に InvalidCastException が発生する問題を修正
+* [DAC] Athena struct(row) のサブフィールド照会時に QSI-000D エラーが発生する問題を修正
+* [DAC] Query Sharing で SSH Private Key ではなく Public Key が保存され、Git 接続に失敗する問題を修正
+* [DAC] Swagger UI で 2FA Reset API 実行時に 405 エラーが発生する問題を修正
+* [DAC] Web 接続で接続アカウント ID または Host 変更時に既存のパスワードがそのまま再利用される問題を修正
+* [DAC] Workflow SQL Request 監査 CSV で ALL ステップの承認者が承認順に再配列される問題を修正
+* [DAC] User Account Status レポートで開始前の予約代理決裁情報が欠落する問題を修正
+* [DAC] Cloud Provider UUID で Connection を照会すると 400 エラーが発生する問題を修正
+* [DAC] Privilege Type と Approval Rules の一覧を名前順に並べ、項目を探しやすく改善
+* [DAC] Ledger Policy カラムのマイグレーションが最新バージョンの DB に適用されない問題を修正
+* [DAC] Database Ledger Policy Full Access 権限のみが付与されている場合、Ledger Management の Approval Rule メニューが表示されない問題を修正
+* [DAC] SQL Export Workflow でセッション設定用の SET 文を SELECT と一緒に使用できるよう改善
+* [DAC] External API v2 の Connection 照会に Tags ベースのフィルタパラメータを追加
+* [DAC] MongoDB・DocumentDB で aggregate() 照会時に配列内の Object フィールドがマスキングされず原文が露出する問題を修正
+* [DAC] Workflow Configuration フォームの間隔・Routing Rule テーブルの高さ・送信動作を補正
+* [DAC] CVE-2026-114938 対応のため DAC Engine JDBC Linux ARM64 内蔵 JRE を Temurin 21.0.13.1+2 へアップグレード
+* [SAC] バージョン形式が異常な Server Agent が 1 つでもあると RDP Server Agents 一覧が開けない問題を修正
+* [SAC] Windows Server への RDP 接続時に 404(Not Found) エラーで接続が拒否される問題を修正
+* [SAC] Agent の新規ログイン時に既存の Web SAC サーバーセッションが終了する問題を修正
+
 
 ### QueryPie 11.6.11 Release
 
@@ -38,6 +95,7 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1924891357/1
     * CVE-2026-114944: Java ランタイムのアクセス制御の不備により、重要データの無断作成・削除・修正が可能となる問題
     * CVE-2026-114945: Java ランタイムのアクセス制御の不備により、一部データの無断変更が可能となる問題
     * CVE-2026-114946: Java ランタイムのアクセス制御の不備により、一部データの無断変更・読み取りが可能となる問題
+
 
 ### QueryPie 11.6.10 Release
 
