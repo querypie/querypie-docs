@@ -1,11 +1,68 @@
 ---
-title: '11.5.0 ~ 11.5.13'
-confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/11.5.0+~+11.5.13'
+title: '11.6.0 ~ 11.6.12'
+confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1924891357/11.6.0+~+11.6.12'
 ---
 
-# 11.5.0 ~ 11.5.13
+# 11.6.0 ~ 11.6.12
 
-### QueryPie 11.5.13 Release
+### QueryPie 11.6.12 Release
+
+2026년 11월 30일
+
+**New Feature**
+
+* [DAC] Connection과 Privilege Type 조합을 Preset으로 관리하고 DB Access Request에 적용하는 Access Preset 기능 추가
+* [DAC] Privilege Type별로 접근 가능한 사용자·그룹을 지정해 Workflow 노출 범위를 제한하는 기능 추가
+* [DAC] Advanced Ledger Management 기능 추가: Ledger SQL Request Workflow에서 변경 대상 테이블·컬럼과 변경 데이터 Preview를 제공하고, SR·사후 승인 사유 입력과 Ledger 전용 메뉴·권한을 지원
+* [DAC] Ledger Status 감사 리포트를 신규 제공하고 Report·Audit Export 항목을 확장
+* [DAC] External API v2로 DB Access Request(Manual HOST·SCHEMA)와 SQL Export Request를 상신할 수 있도록 지원
+* [DAC] External API v3로 Access Preset 생성·수정과 HOST Item 관리 API 제공
+* [DAC] Cloud DB Connection에 DynamoDB Table Tag Filter를 추가해 태그 조건으로 테이블 접근 범위를 제한
+* [DAC] DynamoDB proxy 지원 (AWS CLI·SDK, DataGrip 등 DynamoDB HTTP API를 사용하는 클라이언트 접속용)
+* [DAC] Workflow Configuration을 General·DAC 도메인별로 분리하고 도메인별 Admin Role 권한을 추가
+* [SAC] qpctl에 접근 가능한 SAC 서버 목록을 조회·검색하는 `qpctl server list` 명령 추가
+
+**Improvement**
+
+* [공통] 그룹 삭제 요청 처리 중 확인창이 먼저 닫혀 삭제 진행 여부를 알 수 없던 문제 수정
+* [공통] Multi Agent 구버전 앱 실행 시 QPM-0016 오류로 호스트 선택·등록과 설정 초기화가 모두 막히던 문제 수정
+* [공통] Multi Agent에서 서버 모니터링 덤프 페이지를 재로그인 없이 열 수 있도록 개선
+* [공통] Multi Agent에서 하위 버전 에이전트로 호스트 등록 시 에이전트 다운로드 페이지로 이동하도록 개선
+* [공통] SCIM 사용자 목록 응답 형식이 SCIM 규격과 맞지 않아 Okta 연동에서 기존 사용자를 찾지 못하던 문제 수정
+* [공통] General 설정 화면에서 User Timeline 항목을 페이지 하단으로 이동
+* [공통] 인증 없이 Engine 내부 RPC를 호출해 연결 설정과 자격증명을 조회할 수 있던 취약점 조치
+* [공통] NGINX CVE-2026-15176·CVE-2026-42945 대응을 위해 Alpine 3.24.3 및 NGINX 1.30.6으로 업그레이드
+* [공통] NGINX 설정 디렉터리·파일 권한을 강화하고 기본 오류 페이지를 실제 HTML 파일로 제공
+* [공통] Multi Agent에서 SQLGate for Oracle 10.3.4.1의 서명자(QueryPie Inc.)를 허용하도록 수정
+* [공통] Multi Agent에서 SQLGate for Oracle 경로 탐색 실패 시 DBeaver 안내 팝업이 표시되던 문제 수정
+* [공통] Multi Agent에서 공용 SOCKS 포트가 서버 Proxy 포트 범위와 충돌할 때 Settings &gt; Databases &gt; Change Port에서 포트를 변경할 수 있도록 개선
+* [공통] Activity Log Preview·Export에서 관련 로그 UUID를 행마다 확장하는 대신 requestId를 출력하도록 변경해 대용량 조회의 메모리 사용량을 줄이고, 동일 시각 로그가 페이지 경계에서 누락되던 문제 수정
+* [DAC] MySQL SSL Configuration의 Verify CA·Verify Identity 모드에서 등록한 CA로 서버 인증서를 검증하지 않던 문제 수정
+* [DAC] DML Snapshot 사용 시 QSI 조회 원본 캐시가 세션 종료까지 남아 임시 디스크가 가득 차던 문제 수정
+* [DAC] Unmasking Request 기간 변경 재신청 시 사용 기간이 겹치지 않아도 PolicyException already exists 오류가 발생하던 문제 수정
+* [DAC] DynamoDB Document 중첩 Key를 WHERE 절에서 필터링하면 결과가 0건으로 반환되던 문제 수정
+* [DAC] ClickHouse 배열 타입 컬럼 조회 시 InvalidCastException이 발생하던 문제 수정
+* [DAC] Athena struct(row) 하위 필드 조회 시 QSI-000D 오류가 발생하던 문제 수정
+* [DAC] Query Sharing에서 SSH Private Key 대신 Public Key가 저장되어 Git 연결이 실패하던 문제 수정
+* [DAC] Swagger UI에서 2FA Reset API 실행 시 405 오류가 발생하던 문제 수정
+* [DAC] Web 연결에서 접속 계정 ID 또는 Host 변경 시 기존 비밀번호가 그대로 재사용되던 문제 수정
+* [DAC] Workflow SQL Request 감사 CSV에서 ALL 단계 결재자가 승인 순서로 재배열되던 문제 수정
+* [DAC] User Account Status 보고서에서 시작 전 예약 대결 정보가 누락되던 문제 수정
+* [DAC] Cloud Provider UUID로 Connection 조회 시 400 오류가 발생하던 문제 수정
+* [DAC] Privilege Type과 Approval Rules 목록을 이름순으로 정렬해 항목을 찾기 어렵던 문제 개선
+* [DAC] Ledger Policy 컬럼 마이그레이션이 최신 버전 DB에 적용되지 않던 문제 수정
+* [DAC] Database Ledger Policy Full Access 권한만 부여된 경우 Ledger Management의 Approval Rule 메뉴가 표시되지 않던 문제 수정
+* [DAC] SQL Export Workflow에서 세션 설정용 SET 문을 SELECT와 함께 사용할 수 있도록 개선
+* [DAC] External API v2 Connection 조회에 Tags 기반 필터 파라미터 추가
+* [DAC] MongoDB·DocumentDB에서 aggregate() 조회 시 배열 내부 Object 필드가 마스킹되지 않고 원문이 노출되던 문제 수정
+* [DAC] Workflow Configuration 폼 간격·Routing Rule 테이블 높이·제출 동작을 보정
+* [DAC] CVE-2026-114938 대응을 위해 DAC Engine JDBC Linux ARM64 내장 JRE를 Temurin 21.0.13.1+2로 업그레이드
+* [SAC] 버전 형식이 비정상인 Server Agent가 하나만 있어도 RDP Server Agents 목록이 열리지 않던 문제 수정
+* [SAC] Windows Server RDP 접속 시 404(Not Found) 오류로 접속이 거부되던 문제 수정
+* [SAC] Agent 신규 로그인 시 기존 Web SAC 서버 세션이 종료되던 문제 수정
+
+
+### QueryPie 11.6.11 Release
 
 2026년 11월 20일
 
@@ -39,41 +96,42 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
     * CVE-2026-114945: Java 런타임의 접근 제어 미흡으로 인해, 일부 데이터의 무단 변경이 가능한 문제
     * CVE-2026-114946: Java 런타임의 접근 제어 미흡으로 인해, 일부 데이터의 무단 변경·읽기가 가능한 문제
 
-### <br/>QueryPie 11.5.12 Release
+
+### QueryPie 11.6.10 Release
 
 2026년 11월 03일
 
 **Improvement**
 
 * [공통] Java 런타임 보안 취약점(CVE-2026-114820) 조치
-    * CVE-2026-114820: Java 런타임 신뢰 저장소에 포함된 침해된 루트 인증기관(CA) 인증서로 인해, 해당 루트 CA를 신뢰 기반으로 사용하는 TLS 통신에서 인증서 검증의 신뢰가 무너질 수 있는 문제
+    * CVE-2026-114820 :Java 런타임 신뢰 저장소에 포함된 침해된 루트 인증기관(CA) 인증서로 인해, 해당 루트 CA를 신뢰 기반으로 사용하는 TLS 통신에서 인증서 검증의 신뢰가 무너질 수 있는 문제
 
-### <br/>QueryPie 11.5.11 Release
+### <br/>QueryPie 11.6.9 Release
 
-2026년 11월 03일
+2026년 10월 29일
 
 **Improvement**
 
 * [공통] Apache Tomcat 및 Java 런타임 보안 취약점 조치
-    * CVE-2026-101356: HTTP/2 비동기 처리 시 요청·응답이 혼선될 수 있는 문제
-    * CVE-2026-101296: JNDIRealm의 non-GSSAPI SASL 인증에서 잘못된 비밀번호가 허용될 수 있는 문제
-    * CVE-2026-93446: TLS 1.3 연결이 간헐적으로 실패할 수 있는 문제
-    * CVE-2026-88041: 이전 HTTP/2 요청의 trailer 정보가 다음 요청에 섞여 노출될 수 있는 문제
-    * CVE-2026-74049: JSTL c:redirect 이후 페이지 처리가 중단되지 않고 계속 실행될 수 있는 문제
-    * CVE-2026-74048: FIPS 활성화 실패 시 non-FIPS 모드로 계속 동작할 수 있는 문제
-    * CVE-2026-91403: eMudhra 중간 CA 개인키 유출로 위조된 TLS 인증서 체인이 신뢰될 수 있는 문제
+    * CVE-2026-101356 : HTTP/2 비동기 처리 시 요청·응답이 혼선될 수 있는 문제
+    * CVE-2026-101296 : JNDIRealm의 non-GSSAPI SASL 인증에서 잘못된 비밀번호가 허용될 수 있는 문제
+    * CVE-2026-93446 : TLS 1.3 연결이 간헐적으로 실패할 수 있는 문제
+    * CVE-2026-88041 : 이전 HTTP/2 요청의 trailer 정보가 다음 요청에 섞여 노출될 수 있는 문제
+    * CVE-2026-74049 : JSTL c:redirect 이후 페이지 처리가 중단되지 않고 계속 실행될 수 있는 문제
+    *  CVE-2026-74048 : FIPS 활성화 실패 시 non-FIPS 모드로 계속 동작할 수 있는 문제
+    * CVE-2026-91403 : eMudhra 중간 CA 개인키 유출로 위조된 TLS 인증서 체인이 신뢰될 수 있는 문제
 
-### <br/>QueryPie 11.5.10 Release
+### <br/>QueryPie 11.6.8 Release
 
-2026년 11월 03일
+2026년 10월 27일
 
 **Improvement**
 
 * [공통] Multi Agent에서 신규 DB·SSH 연결 시 토큰 갱신 후 HTTP 쿠키가 동기화되지 않아 Agent가 로그아웃되던 문제 수정
 
-### <br/>QueryPie 11.5.9 Release
+### <br/>QueryPie 11.6.7 Release
 
-2026년 11월 03일
+2026년 10월 23일
 
 **New Feature**
 
@@ -96,20 +154,20 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 
 **Improvement**
 
-* [공통] Owner가 아닌 관리자 계정에서 IdP(Identity Providers) 설정 조회·수정·동기화 시 invalid authorization 및 Page not found 오류가 발생하던 문제 수정
 * [공통] Audit Export에서 2,000건 이상 Workflow를 내보낼 때 cursor 길이 초과로 즉시 실패하던 문제 수정
 * [공통] 로그인 후 최초 페이지 진입 시 무한 로딩이 발생하던 문제 수정
 * [공통] SAC 기본 태그가 초기 동기화 시 덮어써지던 정책을 원복
 * [공통] 커넥션 선택 화면에 검색과 페이지 이동을 지원하는 Picker를 제공해 대량 커넥션 환경의 선택 UX 개선
 * [공통] Multi Agent 연결 안내에 실제 사용 중인 로컬 포트와 SOCKS·TCP 연결 모드를 표시하도록 개선
 * [공통] 관리자 롤 조회 권한만 가진 사용자가 관리자 권한을 설정할 수 있던 권한 상승 취약점 수정
-* [DAC] MySQL Ledger Policy에서 ALTER 구문이 SQL Request 결재 대상으로 잘못 처리되던 문제 추가 수정
+* [DAC] Custom JDBC Driver 업로드·사용으로 인한 서버 측 코드 실행 취약점 조치를 위해 해당 기능을 기본 비활성화
 * [DAC] Oracle EDITIONABLE 트리거 실행 시 SQL이 분리되어 INVALID 트리거가 생성되던 문제 수정
 * [DAC] pgjdbc 42.7.7 이상에서 Agent 경유 PostgreSQL 연결이 유효하지 않다고 판단되던 문제 수정
 * [DAC] Proxy 연결 종료 시 DB Access History에 client/upstream 종료 사유를 구분해 기록하도록 개선
 * [DAC] SAP HANA DECIMAL 컬럼의 음수 scale 값이 잘못 표시되던 문제 수정
 * [DAC] DAC Audit Report의 연도가 실제와 다르게 표시되던 문제 수정
 * [DAC] MongoDB 신정책 Proxy 경로에서 Unmasking 예외가 반영되지 않던 문제 수정
+* [DAC] Query Rules 목록의 정렬과 페이지네이션이 동작하지 않던 문제 수정
 * [DAC] 커넥션과 권한이 많은 환경에서 쿼리 실행 시 권한 검사 지연과 API CPU 사용량이 증가하던 문제 개선
 * [DAC] DB Access Request의 부분 승인을 제거하고 최초 승인 범위로 최종 승인되도록 개선
 * [DAC] DB Access Request(Schema Level) Resubmit 후 바로 상신되지 않던 문제 수정
@@ -139,18 +197,23 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [KAC] GCP Cloud Provider Search Filter 동기화 시 진행률이 100%에 도달하지 않던 문제 수정
 * [KAC] 긴 kubectl exec 명령 실행 시 Request Audit 저장이 실패하던 문제 수정
 * [KAC] KAC Web Client 재진입 시 URL 상태가 동기화되지 않던 문제 수정
-* [KAC] KAC Web Client에서 하단 탭을 띄운 뒤 목록 페이지로 이동하면 목록이 사라지던 문제 수정<br/>
+* [KAC] KAC Web Client에서 하단 탭을 띄운 뒤 목록 페이지로 이동하면 목록이 사라지던 문제 수정
 
-### QueryPie 11.5.8 Release
+
+### QueryPie 11.6.6 Release
 
 2026년 08월 25일
 
 **New Feature**
 
 * [공통] External API V3(베타)에 Audit 로그 조회 및 DAC 운영 API 추가
+* [공통] User Timeline에서 사용자별 감사 이벤트 통합 조회 지원 (베타)
 * [DAC] AWS Cloud Provider로 동기화한 ElastiCache Connection의 IAM 인증 지원
 * [SAC] RDP 접속 시 클립보드 사용 여부를 Policy로 제어할 수 있도록 지원
 * [SAC] SAC Policy에서 세션 레코딩 사용 여부를 설정할 수 있도록 지원
+* [MAC] MCP Server별 Forward Proxy 사용 여부를 설정할 수 있도록 지원
+* [MAC] 사용자가 MCP Server 연결 시 QueryPie Registered Credential을 직접 입력할 수 있도록 지원
+* [MAC] MCP Server 사용 시 사유 입력을 강제하는 정책 지원
 
 **Improvement**
 
@@ -191,25 +254,37 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [KAC] Kubernetes 1.36.1 Cluster의 Node 개요 조회 시 declaredFeatures 파싱 오류 수정
 * [KAC] KAC Proxy 경유 kubectl 조회에서 기본 및 Wide 출력 컬럼이 누락되던 문제 수정
 * [KAC] 삭제된 사용자가 Roles의 Users / Groups 목록에 남아 있던 문제 수정
+* [AI Chat] Context Management 및 설정 변경 Audit Log 기록을 개선
+* [AI Chat] QueryPie AI Agent가 현재 시간을 참조할 수 있도록 개선
+* [MAC] MAC Policy YAML과 Policy UI의 마스킹 정책 설정 사용성 개선
+* [MAC] MCP OAuth Provider별 scope 및 token 응답 처리 호환성 개선
+* [MAC] MCP Profile 목록과 편집 화면의 조회 성능 및 선택 동작 개선
+* [MAC] MCP Request Audit 및 SIEM 연동의 누락 데이터 처리 안정성 개선
+* [MAC] MCP Server 접속 정보 변경 시 Tool 초기화 전 사전 경고를 표시하도록 개선
+* [MAC] MCP Server의 Tool 목록 저장, 새로고침, 기본 연결 가이드 표시 안정성 개선
+* [MAC] 사용자 MCP Server 목록, Workflow 신청 목록, 비노출 MCP Role 처리 UX 개선
 
 
-### QueryPie 11.5.7 Release
+### QueryPie 11.6.5 Release
 
 2026년 07월 02일
-
 
 **New Feature**
 
 * [공통] 라이선스 범위내 사용자 수 및 최근 30일 접근 사용자 집계 표시기능 추가
+* [DAC] Databricks Connection, Web Editor, Agent/Agentless Proxy, 정책 및 감사 로그 지원 추가
 * [DAC] Athena Connection에서 쿼리 결과 재사용(Result Reuse) 옵션 추가
 * [DAC] SQL Editor 및 RDB 대상 WHERE 조건 없는 SQL 실행 차단 기능 추가
 * [DAC] GCP Cloud SQL 동기화 시 Label 정보 수집 및 Cloud Provider 필터 태그 활용 지원
+* [DAC] DB 벤더별 라이선스 사용 제한 기능 추가
+* [DAC] Custom JDBC Vendor 및 Query Rule을 베타에서 정식 기능으로 전환
 * [KAC] GCP Cloud Provider Tag 기반 동기화 기능 추가
 * [KAC] Web Client에서 YAML 편집, 로컬 검증, 변경사항 Diff Review 기능 추가
+* [AI Chat] Skills를 AI Chat workspace 안에서 관리할 수 있도록 통합
+* [MAC] DCR을 지원하지 않는 OAuth MCP Server도 Client ID/Secret 기반으로 연결할 수 있도록 지원
 
 **Improvement**
 
-* [공통] 10.2.6 에서 제거된 SQLJob 기능의 토큰 관련 잔존 코드가 External API에 사용될 수 있는 취약점 수정
 * [공통] SAC/DAC 권한 만료 예정 알림 메일에 만료 대상 내역 첨부파일 제공
 * [공통] User Profile 조회 및 업데이트 External API에 force 옵션 지원
 * [공통] API Token Allowed Zone 변경 시 즉시 갱신되도록 개선
@@ -217,6 +292,8 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [공통] 삭제된 사용자의 Job 실행 이력 조회 시 User Not Found 오류 수정
 * [공통] Multi Agent 토큰 처리 보안 개선
 * [공통] 클라이언트 JavaScript 번들에 불필요한 내부 IP 정보가 포함되지 않도록 개선
+* [DAC] Databricks Web Editor 자동완성, DataGrip 연결, SSH 설정, LIMIT/OFFSET 처리 등 연결 안정성 개선
+* [DAC] Databricks 정책 적용 및 Agentless Agent JDBC URL 처리 오류 수정
 * [DAC] PostgreSQL RETURNING 구문 데이터 마스킹 정책 지원
 * [DAC] Draft Workflow 진입 시 접근 권한이 없는 Connection을 참조하면 오류 메시지가 표시되도록 개선
 * [DAC] DAC Audit 필터링 시 간헐적으로 발생하던 JavaScript 오류 수정
@@ -232,6 +309,7 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [DAC] Impala에서 파티션 키 컬럼 insert 오류 수정
 * [DAC] SQL Request 처리 중 Redis Cluster read/write 라우팅 안정성 개선
 * [DAC] MongoDB Aggregate 쿼리에서 마스킹 해제된 필드가 null로 표시되는 문제 수정
+* [DAC] Query Rule에서 공백이 포함된 문자열 조건도 의도대로 판별되도록 개선
 * [SAC] Add Account 화면에서 불필요한 전체 설정 권한 없이 필요한 설정만 조회하도록 개선
 * [SAC] 느린 네트워크 환경에서도 Windows Server Agent 원격 업그레이드가 실패 처리되지 않도록 개선
 * [SAC] TACACS 인증 처리 로직 개선
@@ -241,9 +319,31 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [KAC] Kubernetes Web Client 내부 프록시 통신 경로를 개선해 NLB 환경에서 발생하던 연결 문제를 수정
 * [KAC] Kubernetes Web Client 상태 표시, 오류 처리 및 운영 UX 개선
 * [KAC] User 삭제 후 Role Assignment 삭제 시 User Not Found 오류가 발생하던 문제 수정
+* [AI Chat] MCP tool 호출 시 사용자 승인 기반 실행과 자동 실행 모드를 선택할 수 있도록 개선
+* [MAC] MCP Server 생성 시 Transport 기본값을 Streamable HTTP로 변경
+* [MAC] MAC Policy YAML에서 allow/deny 정책 문법을 함께 사용할 수 있도록 개선
+* [MAC] MCP Server 상세에서 Endpoint URL 변경 후 OAuth 연결 및 Tool 동기화가 draft endpoint 기준으로 동작하도록 개선
+* [MAC] MCP Server reset token 후 저장 오류 수정
+* [MAC] Tool 목록이 없는 Policy 조회 시 클라이언트 오류가 발생하던 문제 수정
+* [MAC] Request Audit 상세 화면에서 요청 내용을 일관된 형식으로 확인할 수 있도록 개선
+* [MAC] Client Request Audit 비활성화 시 Include Payload 옵션 상태 표시를 명확하게 개선
+* [MAC] MCP Server 목록과 사용자 페이지의 스크롤 및 가이드 표시 개선
+* [MAC] Claude Code/Cursor 등 MCP Client 인증 및 등록 흐름 오류 수정
 
 
-### QueryPie 11.5.6 Release
+### QueryPie 11.6.4 Release
+
+2026년 06월 23일
+
+**New Feature**
+
+* None
+
+**Improvement**
+
+* [공통] 10.2.6 에서 제거된 SQLJob 기능의 토큰 관련 잔존 코드가 External API에 사용될 수 있는 취약점 수정
+
+### QueryPie 11.6.3 Release
 
 2026년 05월 29일
 
@@ -256,9 +356,13 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [DAC] BigQuery, Google Spanner Connection의 Secret Store 연동 지원
 * [DAC] DB Jumphost(SSH Tunnel) 구성 시 Secret Store Auth Type 지원
 * [DAC] AWS DocumentDB Cluster의 RTA 접속 지원
+* [DAC] Custom JDBC Vendor AWS Secrets Manager 인증 지원
+* [DAC] Custom JDBC Vendor TLS 및 properties 설정 지원
+* [DAC] Custom JDBC Vendor Web Editor 자동완성 지원
 * [SAC] CLI에서 인증 및 Role 변경 기능 추가
 * [SAC] Jumphost 서버 인증에 Secret Store(Vault SSH CA) Auth Type 추가
 * [KAC] K8s Cloud Provider 조회/생성/수정/삭제 External API 추가
+* [MAC] MCP Server 생성/편집 UI와 QueryPie Upstream Access Token 마스킹 개선
 
 **Improvement**
 
@@ -281,16 +385,20 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [DAC] Athena 자동완성 데이터 생성 문제 수정
 * [DAC] 대용량 쿼리 실행 시 Lost Connection 발생 문제 수정
 * [DAC] 11.4.3 업그레이드 이후 SQL Server 간헐 접속 이슈 수정
+* [DAC] HBase Driver 분리로 배포 이미지와 드라이버 관리 방식 개선
+* [DAC] Snowflake DML/SQL Request 처리 개선
 * [SAC] Headless Agent에서 Seamless SSH 지원
 * [SAC] Headless Agent에서 Internal DB에 대해 MFA(OTP) 인증 지원
 * [SAC] Cloud Provider Auto Configuration에서 SSH Port 및 Tag 수정 가능하도록 개선
 * [SAC] server_policy_versions 조회 쿼리 튜닝으로 상세 조회 성능 개선
 * [SAC] 명령어 차단 메시지 보안성 개선
 * [SAC] 수동 입력 계정 비밀번호 변경 필요 시 RDP 세션 차단 문제 수정
+* [SAC] Seamless SSH CLI MFA 인증 메시지 개선
 * [KAC] K8s Cloud Provider 초기 동기화 시 Auto Configuration Upon Synchronization(Tag) 지원
+* [KAC] KAC Web Client (베타)에서 작업 상태를 유지하고 운영 작업을 더 안정적으로 수행할 수 있도록 개선
 
 
-### QueryPie 11.5.5 Release
+### QueryPie 11.6.2 Release
 
 2026년 04월 21일
 
@@ -299,9 +407,13 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 
 * [DAC] Audit Log 조회 권한 제어 기능 추가
 * [DAC] ClickHouse HTTPS 연결 지원
-* [DAC] Cubrid 지원 (정책 적용 및 Proxy 미지원).
-* [SAC] Server Policy 상세 조회 지원 및 단건 조회 API 추가
-* [KAC] KAC Web Client 추가 (베타)
+* [DAC] Custom JDBC Vendor 설정 파일 업로드, Driver Class 자동 감지, Vault 연동 및 Firebird 계열 벤더 대응 추가
+* [DAC] Cubrid 지원 (정책 적용 및 Proxy 미지원. 단, ANSI QSI를 사용하도록 설정한 경우는 파서 작동 범위 내에서 정책 적용 가능.)
+* [SAC] Server Policy 단건 조회 API 추가
+* [KAC] KAC Web Client (베타) 추가
+* [MCP] MCP를 통해 DAC/SAC/KAC 감사 로그를 조회할 수 있는 도구 추가
+* [AI Chat] 분석 결과를 차트로 확인할 수 있는 기능 추가
+* [AI Chat] SQL Editor와 KAC Web Terminal의 작업 맥락을 활용할 수 있도록 연동 기능 개선
 
 **Improvement**
 
@@ -310,165 +422,100 @@ confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/1
 * [공통] Approval Expiration Job 예외 상황 처리 개선
 * [공통] Admin Page Access Control 환경에서 패스워드 만료 사용자 비밀번호 변경 흐름 개선
 * [공통] SQL Request 처리 시 중복 권한 보유 상황의 에러 메시지 개선
+* [공통] 보안 점검 대응을 위해 응답 정보 노출, Cache-Control, 타 사용자 Request 조회 가능성 개선
+* [DAC] Data Tab 기본 조회 Row 수 설정 기능 추가
+* [DAC] Query Rule UI와 ShardingSphere Connection 생성 필수 입력 표시 개선
 * [DAC] Workflow 승인 이력에서 삭제된 Connection 정보 표시 개선
-* [DAC] DB Access History 조회 오류 대응 및 안정성 개선
 * [DAC] SQL Export Request 생성 시 테이블명 표시 개선
 * [DAC] Start On Approval 비활성화 옵션 추가
+* [DAC] 테이블 검색 하이라이트 표시 개선
 * [DAC] 신규 설치 시 DML Snapshot DB utf8mb4 charset 적용
-* [DAC] MongoDB insertMany 파싱 오류 개선
-* [DAC] Impala VIEW 조회 시 SHOW CREATE VIEW 권한 오류 수정
-* [DAC] SSH Tunneling 연결 안정성 개선
 * [DAC] Ledger 정책이 있는 커넥션에서 DML Snapshot OFF 가능 문제 수정
 * [DAC] DML 승인 강제 기능 사용 시 External API SQL Request 호출 오류 수정
+* [DAC] DB Access History 조회 오류 대응 및 안정성 개선
+* [DAC] MongoDB insertMany 파싱 오류 개선
+* [DAC] Impala VIEW 조회 시 SHOW CREATE VIEW 권한 오류 수정
 * [DAC] MySQL 호스트 지정 계정의 만료 패스워드 변경 오류 수정
 * [DAC] DocumentDB Reader endpoint 사용 시 Writer 인스턴스 라우팅 문제 개선
+* [DAC] SSH Tunneling 연결 안정성 개선
+* [DAC] ClickHouse No TLS 연결 시 비밀번호 입력 처리 개선
+* [DAC] Custom JDBC Vendor 아이콘 갱신 표시 개선
+* [SAC] 리버스 터널 에이전트의 포트 고갈 원인 수정으로 신규 세션 생성 안정성 개선
 * [SAC] Web Editor 좌측 서버 리스트 하단 UI 표시 개선
 * [SAC] keyboard-interactive 방식 접근 개선
-* [SAC] 리버스 터널 에이전트의 포트 고갈 원인 수정으로 신규 세션 생성 안정성 개선
+* [KAC] KAC Web Client (베타)에서 발생한 사용자 요청을 Request Audit에서 구분할 수 있도록 감사 정보 개선
+* [KAC] KAC Web Client (베타)의 안정화 및 사용성 개선
+* [MAC] MCP Servers와 Role 상세 화면 사용성 개선
 
 
-### QueryPie 11.5.4 Release
+### QueryPie 11.6.1 Release
 
-2026년 03월 20일
+2026년 03월 23일
 
 
 **New Feature**
 
-* [DAC] Workflow SQL Execution Request Draft 임시저장/조회/수정/제출 기능 및 External API 지원
-* [DAC] SAP HANA 웹 에디터 Auto Commit ON/OFF 기능 지원
-* [DAC] SAP HANA 프로시저/함수 블록 구문 지원
-* [DAC] Trino UNNEST 구문 지원 추가
+* [DAC] Workflow SQL Execution Request Draft 임시저장 및 External API 연동 지원
 * [DAC] Trino 데이터소스 Kerberos 인증 지원 추가
-* [KAC] GCP Cloud Provider 및 GKE Connection에 Vault Secret Store 연동 기능 추가
-
-
-**Improvement**
-
-* [공통] Multi Agent(macOS)에서 Google Workspace SAML 로그인 시 에이전트가 종료되는 문제 수정
-* [공통] SSH 셸에서 방향키 입력 시 세션이 끊기는 문제 수정
-* [DAC] Trino JDBC 426+ 환경에서 X-Trino-Original-User 헤더 미처리로 impersonation 오류가 발생하는 문제 수정
-* [DAC] Legacy 정책 기반 SQL Request Workflow에서 간헐적으로 "The request is already executed" / Aborted 오류가 발생하는 문제 수정
-* [DAC] JOIN/Expression 컬럼 Export 시 마스킹 해제 권한이 정상 적용되지 않는 문제 수정
-* [DAC] Impala TCP binary 모드에서 불필요한 HTTPS 인증서 로드로 인한 시작 실패 문제 수정
-* [DAC] Vertica에서 Syntax 에러 발생 후 동일 세션이 응답 없음 상태가 되는 문제 수정
-* [DAC] Trino 프록시 연결 시 수행되는 메타데이터 조회 쿼리 개선
-* [DAC] Trino 스키마 접근 제어 시 CREATE 구문 권한 검증이 누락되는 문제 수정
-* [DAC] SAP HANA BLOB 타입 조회 시 minWritableBytes 오류 개선
-* [DAC] Cloud Provider 동기화 시 IndexOutOfBoundsException이 발생하는 문제 수정
-* [DAC] MySQL LOAD DATA LOCAL INFILE 실행 시 대용량 파일 처리 중 세션이 중단되거나 실패하는 문제 수정
-* [DAC/SAC] NOVA Reverse Tunnel 사용 시 Port Forwarding이 정상 유지되지 않아 원격 DB 연결이 실패하는 문제 수정
-* [SAC] Windows Server Agent 원격 업데이트 시 코드 서명 인증서 호환성 문제 수정
-* [SAC] kubectl 명령어 예외 처리 개선
-
-
-### QueryPie 11.5.3 Release
-
-2026년 02월 27일
-
+* [DAC] HANA Web Editor Auto Commit ON/OFF 및 HanaScriptParser 기반 블록 구문 처리 지원
+* [KAC] Vault 기반 GCP Cloud Provider 및 GKE 연동 지원 추가
+* [AI Chat] AI Chat Audit 메뉴 및 Export 지원 추가
+* [AI Chat] DAC SQL Editor 컨텍스트를 AI Chat에 연동하는 기능 추가
+* [MAC] MCP Access Control 기능 추가로 MCP Servers, Access Control, Role 관리 기반 마련
 
 **Improvement**
 
-* [공통] Email Integration에서 Workflow 알림 비활성화해도 이메일 계속 발송되는 문제 수정
-* [공통] Azure VM Cloud Provider 동기화 시 리소스 경로 대소문자 불일치시 미 동기화 문제 수정
-* [DAC/SAC] Reverse Tunnel에서 keepalive 부재로 인한 좀비 세션 누적/포트 고갈 문제 수정
-* [DAC] Reverse Tunnel를 통해 Redis Cluster 접속 불가 문제 수정
-* [DAC] Agent Proxy를 통한 Impala 접속 실패 문제 수정
+* [공통] 신규 설치 환경에서 `migrate.sh list` 실행 오류 수정
+* [공통] OAuth Client Application에서 권한 범위, redirect URL, 등록 정보를 더 유연하게 관리할 수 있도록 설정 흐름 개선
+* [공통] 로그인 오류 응답의 상세 내부 정보 노출 개선
+* [공통] HTTPS 환경에서 로그인 세션 쿠키가 보안 연결로만 전송되도록 Secure attribute 적용 설정 추가
+* [DAC] Query Rule UI와 안전장치 개선 - ALTERNATE_ANALYSIS 명칭 정리, 생성/수정 UX 개선
+* [DAC] Selectable QSI 확장 - 검증된 벤더 중심 노출, QSI 미제공 벤더 선택 허용, CREATE/UNNEST/Trino/HANA 관련 구문 지원 강화
+* [DAC] Custom JDBC Vendor 개선 - Kerberos 추가 인증, icon 및 limit style, Object info data 탭과 SQL Editor 호환성 보완
+* [DAC] JOIN 쿼리와 Expression 컬럼 Export 시 마스킹 해제 권한 적용 오류 수정
+* [DAC] Trino, Impala, Vertica, SAP HANA 등 데이터소스별 SQL 처리 안정성 개선
+* [DAC] Policy Exception 만료 이후에도 SQL 실행 흐름이 안정적으로 처리되도록 예외 권한 만료 처리 개선
+* [DAC] Query Audit에서 table(s) 필터로 감사 로그를 정확히 조회할 수 있도록 검색 동작 개선
+* [SAC] SSH 셸 방향키 입력 시 세션이 종료되는 문제 수정
+* [SAC] kubectl 명령어 사용 시 Command Detection 예외 처리 개선
+* [KAC] Vault 및 GKE 연동 시 Activity Log 표시와 roleset 키 재발급 동작 개선
+* [KAC] cluster-scoped Kubernetes 리소스의 namespace 권한 체크 누락 수정
+* [AI Chat] AI Chat Audit 권한, 시간 표시, 필터링과 채팅 결과 화면 이동 안정성 개선
+* [MAC] MCP 재인증 및 Access Control 관련 버그 수정
 
 
-### QueryPie 11.5.2 Release
+### QueryPie 11.6.0 Release
 
-2026년 02월 11일
-
-
-**Improvement**
-
-* [SAC] Server Agent 10.2.x 레거시 업그레이드 시 잠긴 파일 처리 로직 추가
-* [SAC] Server Agent 자동 업데이트 서명 검증 로직 수정
-* [SAC] Server Agent 코드 서명 검증 로직 수정
-
-
-### QueryPie 11.5.1 Release
-
-2026년 01월 22일
+2026년 02월 13일
 
 
 **New Feature**
 
-* [공통] License MCP Feature 추가
-* [DAC] Select 쿼리 결과 전체 데이터를 S3에 저장하는 Select Audit Snapshot 기능 추가 (Advanced 전용)
-* [DAC] 스키마 기반 접근제어 Workflow Audit Log Export 구현
-* [DAC] MCP용 Stateful Session 관리 기능 추가
-* [DAC] Spanner Batch DML 요청 처리 지원
-* [SAC] RDP Server Agent Host 컬럼에 IP 선택 기능 추가
-* [SAC] Server Agent unicast address 전체 목록 DB 저장 기능 추가
+* [공통] AI Chat 기본 기능 추가 (MCP Tool 호출, 대화 히스토리 관리 지원 포함)
+* [DAC] AWS Secrets Manager 연동 지원 - DB 커넥션의 비밀번호를 AWS Secrets Manager에서 자동 조회하도록 Secret Store 기능 추가
+* [DAC] Query Rule 기능 추가 - SQL 쿼리 패턴 기반 허용(ALLOW)/거부(DENY)/스킵(SKIP) 필터링 규칙 설정 지원
+* [DAC] Custom JDBC Vendor 추가 - 사용자 정의 JDBC 드라이버 업로드 및 Custom JDBC Configurations 관리 기능 지원, ANSI SQL 레벨 쿼리 분석 지원
 
 
 **Improvement**
 
-* [공통] Access Token 만료시간 조회용 /userinfo API 추가
-* [공통] GetEnvironment, GetKacProxyEnvironment API 인증 필수 적용
-* [공통] 대결자 지정 시 오류 수정
-* [공통] System.Text.Json(CVE-2024-30105) 및 System.Text.Encodings.Web(CVE-2021-26701) 취약점 조치
-* [DAC] CloudProvider External API에 searchFilters 옵션 추가
-* [DAC] 서브쿼리 내부 테이블도 Query Audit에 기록되도록 개선
-* [DAC] JDBC Connection Dispose 안정성 개선 및 Connection 상태 체크 추가
-* [DAC] APP 서버 메모리 과부하 문제 해결을 위한 JDBC Connection Dispose 안정성 개선 및 ExecutionPipeline Connection null 체크 추가
-* [DAC] Redshift Stop 시 강제 종료 및 Connection 상태 체크 추가
-* [DAC] Workflow에서 Impala에서 with를 사용한 쿼리로 export request 사용 시 발생하는 문제 수정
-* [DAC] ClickHouse 프록시 접속 에러 수정
-* [DAC] DB Policy Exception에서 태그 표시되지 않는 문제 수정
-* [DAC] Workflow의 DB Access Request 에서 Privilege 유형 컬럼 헤더 클릭으로 정렬할 수 있도록 개선
-* [SAC] RDP 세션 타임 overflow로 Windows Server 원격 데스크톱 연결 종료 문제 수정
-* [SAC] Headless Agent 자동 재인증 지원 추가
-* [SAC] MCCS 이중화 Windows Server 통신 실패 문제 해결을 위한 Server Agent 동작 개선
-
-
-### QueryPie 11.5.0 Release
-
-2025년 12월 15일
-
-
-**New Feature**
-
-* [공통] 권한 만료(Deactivated) 알림 메일 발송 기능 추가
-* [공통] 허용되지 않은 IP에서 접속 시도 시 로그 기록 기능 추가
-* [DAC] Google Spanner 정책 및 Proxy 지원
-* [DAC] ClickHouse 정책 및 Proxy 지원
-* [DAC] Vertica Proxy 지원
-* [DAC] 스키마 접근제어 구현 및 결재 요청 연동
-
-
-**Improvement**
-
-* [공통] SAML 인증을 사용할 때 Display Name 표시 개선
-* [공통] Identity Provider의 MFA 적용 개선
-* [공통] Admin Role - Database Access Control Read-only 권한 추가
-* [공통] Workflow Approval Rule에서 DB Access Request Connection Owner 선택 개선
-* [공통] 잘못된 라이선스 처리 개선
-* [공통] API Docs의 required 필드 표시 개선
-* [공통] Multi Agent에서 만료된 토큰으로 연결 재시도 하는 문제 수정
-* [공통] IP 접근 제한 화면에 현재 IP 주소 표시
-* [공통] IdP 설정에서 Dry run 진행 중에 로그인 시도 시 Lock wait timeout 에러 발생 문제 수정
-* [DAC] SQL Request, SQL Export Request 승인자 반려 시 Execution Status 개선
-* [DAC] Exception Management workflow 권한 상세 상태 관리 개선
-* [DAC] Web Editor의 Import 팝업 창의 테이블 명 표시 개선
-* [DAC] MongoDB Ledger Table 조회 시 Query Audit Label 표시 수정
-* [DAC] Workflow에서 Urgent mode의 경우 수행자가 취소했을 때 표시되는 방식 수정
-* [DAC] MySQL 커넥션에 계정 정보(Id/Password) 없을 때 에러 처리 개선
-* [DAC] Excel Import 시 시트 변경 시 컬럼 정보 업데이트 개선
-* [DAC] Max Display Rows 설정 동작 개선
-* [DAC] MongoDB 마스킹 대상 필드가 Array인 경우 처리 개선
-* [DAC] PostgreSQL Prepared Statement Integer Null Parameter 처리 개선
-* [DAC] Redis Cluster 활성화 시 Proxy Usage 검증 강화
-* [DAC] DB Policy Exception Request에서 태그를 다중 선택 가능하도록 수정
-* [DAC] Engine 비정상 종료 시 JDBC.NET Process가 종료되지 않는 문제 수정
-* [DAC] PostgreSQL/Redshift Import 시 에러 발생 문제 수정
-* [DAC] Trino TLS 연결 시 사설 인증서 지원
-* [DAC] Connection Accessible Users 목록에서 만료된 사용자 제외
-* [DAC] Web Editor에서 사유 입력 시 이전 사유 재사용할 수 있도록 개선
-* [DAC] MongoDB / DocumentDB의 Data Tab 페이지 사이즈 100으로 제한
-* [DAC] Ledger Workflow 실행 시 Query Audit에 Ledger로 기록되지 않던 문제 수정
-* [DAC] Vertica 비밀번호 만료 시 비밀번호 변경 UI 지원
-* [DAC] DELETE FROM table 구문에서 table alias를 제대로 분석하지 못하는 문제 수정
-* [SAC] 금지 명령어 동작 개선 - 히스토리 편집 케이스 처리
-* [SAC] Session Monitoring 메뉴 위치 변경 및 Server Monitoring Full Access 권한 추가
+* [공통] OAuth Client 관리 개선 - scope 선택, 다중 redirect URL, 상세 페이지 도입 및 DCR endpoint 타입 안정성 강화
+* [공통] Email Integration 워크플로우 알림 비활성화 시에도 이메일이 발송되던 문제 수정
+* [공통] macOS Multi-Agent 설치 시 /usr/local/bin 디렉토리 미존재로 qpctl 명령어를 찾을 수 없던 문제 수정
+* [DAC] MySQL LOAD DATA LOCAL INFILE 대용량 파일 처리 개선
+* [DAC] Trino 프록시 연결 시 불필요한 메타데이터 조회 쿼리 개선
+* [DAC] Julian/Gregorian 달력 차이로 인한 SAP HANA SECONDDATE 오류 해결
+* [DAC] SQL Request Workflow에서 Aborted 상태 확인 - 싱글톤 객체 오염으로 인한 중복 실행 버그 수정
+* [DAC] PostgreSQL RETURNING 구문에 대한 정책 지원 추가
+* [DAC] SAP HANA BLOB 타입 컬럼 조회 시 minWritableBytes 오류 수정
+* [DAC] SAP BTP 웹에디터 주석 방식을 ANSI SQL로 변경
+* [DAC] Web Editor 컨텍스트 메뉴 DDL 작업(Truncate/Drop/Rename)이 Audit Log에 기록되지 않는 문제 수정
+* [DAC] Policy Audit Log에서 로그가 WHERE 조건 개수만큼 중복 기록되는 문제 수정
+* [DAC] Reverse Tunnel Server에서 Redis TLS 지원 및 클러스터 모드 자동 감지 개선
+* [DAC] Reverse Tunnel을 통한 Redis Cluster 접속 불가 현상 수정
+* [DAC] HTTPS 인증서 미설정 시 명확한 에러 메시지 출력하도록 개선
+* [DAC] New DAC Policy Management 비활성 시 Workflow Tag Display 기능 미노출 이슈 수정
+* [SAC] Server Agent 코드 서명 검증 로직 개선 - 인증서 변경 호환성 확보
+* [SAC] Azure Cloud Provider 동기화 시 리소스 경로 대소문자 불일치로 VM 누락되던 문제 수정
+* [SAC] Cloud Provider 동기화 시 IndexOutOfBoundsException 발생 문제 수정
+* [WAC] Root CA Certificate 업로드 시 Key Pair 검증 로직 추가
