@@ -1,9 +1,64 @@
 ---
-title: '11.5.0 ~ 11.5.13'
-confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/11.5.0+~+11.5.13'
+title: '11.5.0 ~ 11.5.14'
+confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/11.5.0+~+11.5.14'
 ---
 
-# 11.5.0 ~ 11.5.13
+# 11.5.0 ~ 11.5.14
+
+### QueryPie 11.5.14 Release
+
+November 30, 2026
+
+**New Feature**
+
+* [DAC] Added the Access Preset feature to manage combinations of Connection and Privilege Type as presets and apply them to DB Access Requests
+* [DAC] Added the ability to restrict the Workflow exposure scope by designating the users and groups that can access each Privilege Type
+* [DAC] Added Advanced Ledger Management: provides the target tables and columns and a preview of changed data in the Ledger SQL Request Workflow, supports entering reasons for SR and post-approval, and provides Ledger-only menus and permissions
+* [DAC] Added a new Ledger Status audit report and expanded the Report and Audit Export items
+* [DAC] Added support for submitting DB Access Requests (Manual HOST and SCHEMA) and SQL Export Requests through External API v2
+* [DAC] Added APIs for creating and modifying Access Presets and managing HOST Items through External API v3
+* [DAC] Added a DynamoDB Table Tag Filter to Cloud DB Connections to restrict table access scope by tag conditions
+* [DAC] Added DynamoDB proxy support (for clients that use the DynamoDB HTTP API, such as AWS CLI, SDK, and DataGrip)
+* [DAC] Separated Workflow Configuration by General and DAC domain and added Admin Role permissions for each domain
+* [SAC] Added the `qpctl server list` command to qpctl to query and search the list of accessible SAC servers
+
+**Improvement**
+
+* [Common] Fixed an issue where the confirmation dialog closed first while processing a group deletion request, making it impossible to know whether deletion proceeded
+* [Common] Fixed an issue where running an older Multi Agent app blocked host selection, registration, and settings reset with a QPM-0016 error
+* [Common] Improved Multi Agent so that the server monitoring dump page can be opened without signing in again
+* [Common] Improved Multi Agent so that registering a host with a lower-version agent navigates to the agent download page
+* [Common] Fixed an issue where the SCIM user list response format did not conform to the SCIM specification, preventing existing users from being found in Okta integration
+* [Common] Addressed a vulnerability that allowed querying connection settings and credentials by calling internal Engine RPCs without authentication
+* [Common] Upgraded to Alpine 3.24.3 and NGINX 1.30.6 to address NGINX CVE-2026-15176 and CVE-2026-42945
+* [Common] Strengthened NGINX configuration directory and file permissions and changed the default error page to be served as an actual HTML file
+* [Common] Fixed Multi Agent to allow the signer (QueryPie Inc.) of SQLGate for Oracle 10.3.4.1
+* [Common] Fixed an issue where a DBeaver guidance popup appeared when SQLGate for Oracle path discovery failed in Multi Agent
+* [Common] Improved Multi Agent so that the port can be changed in Settings &gt; Databases &gt; Change Port when the shared SOCKS port conflicts with the server Proxy port range
+* [Common] Changed Activity Log Preview and Export to output requestId instead of expanding the related log UUID per row, reducing memory usage for large queries, and fixed an issue where logs with the same timestamp were missing at page boundaries
+* [DAC] Fixed an issue where the server certificate was not validated with the registered CA in the Verify CA and Verify Identity modes of MySQL SSL Configuration
+* [DAC] Fixed an issue where the QSI query source cache remained until the session ended when using DML Snapshot, filling up the temporary disk
+* [DAC] Fixed an issue where a PolicyException already exists error occurred even when the usage periods did not overlap when re-requesting a change to the Unmasking Request period
+* [DAC] Fixed an issue where filtering a nested Key of a DynamoDB Document in the WHERE clause returned zero results
+* [DAC] Fixed an issue where an InvalidCastException occurred when querying array-type columns in ClickHouse
+* [DAC] Fixed an issue where a QSI-000D error occurred when querying subfields of an Athena struct(row)
+* [DAC] Fixed an issue where Git connection failed because the Public Key was saved instead of the SSH Private Key in Query Sharing
+* [DAC] Fixed an issue where a 405 error occurred when running the 2FA Reset API in Swagger UI
+* [DAC] Fixed an issue where the existing password was reused as-is when the access account ID or Host was changed in a Web connection
+* [DAC] Fixed an issue where approvers of the ALL step were rearranged in approval order in the Workflow SQL Request audit CSV
+* [DAC] Fixed an issue where information about scheduled proxy approvals before the start was missing in the User Account Status report
+* [DAC] Fixed an issue where a 400 error occurred when querying a Connection by Cloud Provider UUID
+* [DAC] Fixed an issue where the Approval Rule menu in Ledger Management was not displayed when only the Database Ledger Policy Full Access permission was granted
+* [DAC] Improved the Privilege Type and Approval Rules lists to be sorted by name so that items are easier to find
+* [DAC] Improved the SQL Export Workflow so that SET statements for session configuration can be used together with SELECT
+* [DAC] Added a Tags-based filter parameter to the External API v2 Connection query
+* [DAC] Fixed an issue where Object fields inside arrays were exposed unmasked when querying with aggregate() in MongoDB and DocumentDB
+* [DAC] Adjusted the Workflow Configuration form spacing, Routing Rule table height, and submit behavior
+* [DAC] Upgraded the built-in JRE of DAC Engine JDBC Linux ARM64 to Temurin 21.0.13.1+2 to address CVE-2026-114938
+* [SAC] Fixed an issue where the RDP Server Agents list would not open if even one Server Agent had an abnormal version format
+* [SAC] Fixed an issue where RDP connections to Windows Servers were rejected with a 404 (Not Found) error
+* [SAC] Fixed an issue where an existing Web SAC server session was terminated when an Agent signed in again
+
 
 ### QueryPie 11.5.13 Release
 
