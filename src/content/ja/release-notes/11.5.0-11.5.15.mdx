@@ -1,9 +1,43 @@
 ---
-title: '11.5.0 ~ 11.5.14'
-confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/11.5.0+~+11.5.14'
+title: '11.5.0 ~ 11.5.15'
+confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/11.5.0+~+11.5.15'
 ---
 
-# 11.5.0 ~ 11.5.14
+# 11.5.0 ~ 11.5.15
+
+### QueryPie 11.5.15 Release
+
+2026年12月17日
+
+**New Feature**
+
+* [DAC] External API v2・v3 でコネクションの権限別 DB アカウント設定を作成・修正・照会できるよう対応
+* [DAC] External API v3 のコネクション一覧で Agentless プロキシ接続ポートと対象情報を照会できるよう対応
+* [DAC] Custom Privileges 機能を追加: Privilege Type にユーザー定義 SQL 文を登録し、その文の実行権限を Privilege Type にマッピングできるよう対応
+* [DAC] External API v2・v3 で Custom Privileges を照会・作成・修正できるよう対応
+* [DAC] DynamoDB Proxy で `TransactGetItems` および `TransactWriteItems` をサポート
+* [DAC] MySQL・SingleStore の一時テーブルに DAC 権限・マスキング・カラムアクセスポリシーを適用できるよう対応
+* [DAC] Cloud Provider マネージド DynamoDB コネクションでもテーブル Tag Filter でアクセス可能なテーブル範囲を指定できるよう対応
+
+**Improvement**
+
+* [共通] グループ削除リクエストの処理中に進行状況を表示し、削除の可否を確認できるよう改善
+* [共通] 同時トークン更新の過程で、他のユーザーの認証クッキーが発行される可能性があった問題を修正
+* [共通] OAuth client 登録時に redirect URI の形式と許可条件を検証するよう改善
+* [共通] OAuth bridge で redirect URI を検証し、許可されていないアドレスへ移動しないよう強化
+* [共通] Tracing 設定 API の照会・修正に管理者権限検証を適用
+* [共通] Running Queries でサポートされていない Proxy クエリを Stop 対象として選択できないよう修正
+* [共通] Multi Agent で複数の DB セッションが同時に実行理由を要求しても、1 つのウィンドウでセッションを切り替えながら入力できるよう改善
+* [共通] Okta 認証環境でローカルアカウントの OTP Reset メニューが表示されない問題を修正
+* [共通] External API v2 のユーザー一覧照会に `matchMode=EQUAL` オプションを追加し、部分一致で不要なユーザーが一緒に照会されないよう改善
+* [DAC] MariaDB の一時テーブル置換後に、他のテーブルのメタデータが不要に再照会される問題を修正
+* [DAC] MariaDB で `SET STATEMENT ... FOR` で囲んだ一時テーブル作成後にキャッシュが更新されず、同名の永続テーブル構造が照会される問題を修正
+* [DAC] PostgreSQL・Redshift の登録 CA 証明書検証と PostgreSQL mTLS クライアント証明書の伝達問題を修正
+* [DAC] Spanner Proxy が新しい接続を作成するたびに TLS 証明書を再読み込みし、証明書交換後にサービス再起動なしで適用されるよう改善
+* [DAC] DynamoDB クエリ中断時に後続の Scan ページリクエストも 함께中断されるよう改善
+* [DAC] Windows の韓国語アカウント名環境で Oracle Agent Proxy 接続が失敗する文字エンコーディング問題を修正
+* [DAC] External API v1・v2 でコネクション作成時に Proxy ポートを安定して割り当て、失敗した作成処理が不完全なコネクションを残さないよう修正
+
 
 ### QueryPie 11.5.14 Release
 
