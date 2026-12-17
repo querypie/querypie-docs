@@ -1,11 +1,47 @@
 ---
-title: '11.5.0 ~ 11.5.14'
-confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1751810049/11.5.0+~+11.5.14'
+title: '11.6.0 ~ 11.6.13'
+confluenceUrl: 'https://querypie.atlassian.net/wiki/spaces/QM/pages/1924891357/11.6.0+~+11.6.13'
 ---
 
-# 11.5.0 ~ 11.5.14
+# 11.6.0 ~ 11.6.13
 
-### QueryPie 11.5.14 Release
+### QueryPie 11.6.13 Release
+
+December 17, 2026
+
+**New Feature**
+
+* [DAC] Added support for creating, modifying, and querying DB account settings by privilege for connections in External API v2 and v3
+* [DAC] Added support for querying Agentless proxy connection ports and target information in the External API v3 connection list
+* [DAC] Added the Custom Privileges feature: allows registering user-defined SQL statements in a Privilege Type and mapping execution permissions for those statements to the Privilege Type
+* [DAC] Added support for querying, creating, and modifying Custom Privileges in External API v2 and v3
+* [DAC] Added support for `TransactGetItems` and `TransactWriteItems` in DynamoDB Proxy
+* [DAC] Added support for applying DAC permissions, masking, and column access policies to MySQL and SingleStore temporary tables
+* [DAC] Added support for specifying the accessible table scope with a table Tag Filter for Cloud Provider managed DynamoDB connections
+
+**Improvement**
+
+* [Common] Improved the group deletion request process to display progress so users can check whether deletion proceeds
+* [Common] Fixed an issue where another user's authentication cookie could be issued during concurrent token refresh
+* [Common] Improved OAuth client registration to validate the format and allowed conditions of redirect URIs
+* [Common] Hardened the OAuth bridge by validating redirect URIs to prevent navigation to disallowed addresses
+* [Common] Applied admin permission validation to querying and modifying the Tracing configuration API
+* [Common] Fixed an issue where unsupported Proxy queries could be selected as Stop targets in Running Queries
+* [Common] Improved Multi Agent so that when multiple DB sessions request execution reasons simultaneously, users can enter them by switching sessions in one window
+* [Common] Fixed an issue where the OTP Reset menu for local accounts was not displayed in Okta authentication environments
+* [Common] Added the `matchMode=EQUAL` option to the External API v2 user list query to prevent unnecessary users from being returned by partial matches
+* [DAC] Fixed an issue where metadata of other tables was unnecessarily queried again after replacing a MariaDB temporary table
+* [DAC] Fixed an issue where the cache was not refreshed after creating a temporary table wrapped with `SET STATEMENT ... FOR` in MariaDB, causing the structure of a permanent table with the same name to be queried
+* [DAC] Fixed issues with registered CA certificate validation and PostgreSQL mTLS client certificate delivery for PostgreSQL and Redshift
+* [DAC] Improved Spanner Proxy to reread TLS certificates every time a new connection is created, so certificate rotation applies without restarting the service
+* [DAC] Improved DynamoDB so that subsequent Scan page requests are also stopped when a query is stopped
+* [DAC] Fixed a character encoding issue that caused Oracle Agent Proxy connections to fail in Windows environments with Korean account names
+* [DAC] Fixed connection creation in External API v1 and v2 to allocate Proxy ports reliably and ensure failed creation tasks do not leave incomplete connections
+* [DAC] Separated multiple SQL statements in a single execution request so that Query Rule results and audit reasons do not carry over to the next statement
+* [AI Chat] Cleaned up API URL handling by LLM provider and improved the open chat panel to refresh its connection status and model selection when provider settings are saved or connection fails
+
+
+### QueryPie 11.6.12 Release
 
 November 30, 2026
 
@@ -29,6 +65,7 @@ November 30, 2026
 * [Common] Improved Multi Agent so that the server monitoring dump page can be opened without signing in again
 * [Common] Improved Multi Agent so that registering a host with a lower-version agent navigates to the agent download page
 * [Common] Fixed an issue where the SCIM user list response format did not conform to the SCIM specification, preventing existing users from being found in Okta integration
+* [Common] Moved the User Timeline item to the bottom of the General settings screen
 * [Common] Addressed a vulnerability that allowed querying connection settings and credentials by calling internal Engine RPCs without authentication
 * [Common] Upgraded to Alpine 3.24.3 and NGINX 1.30.6 to address NGINX CVE-2026-15176 and CVE-2026-42945
 * [Common] Strengthened NGINX configuration directory and file permissions and changed the default error page to be served as an actual HTML file
@@ -48,8 +85,9 @@ November 30, 2026
 * [DAC] Fixed an issue where approvers of the ALL step were rearranged in approval order in the Workflow SQL Request audit CSV
 * [DAC] Fixed an issue where information about scheduled proxy approvals before the start was missing in the User Account Status report
 * [DAC] Fixed an issue where a 400 error occurred when querying a Connection by Cloud Provider UUID
-* [DAC] Fixed an issue where the Approval Rule menu in Ledger Management was not displayed when only the Database Ledger Policy Full Access permission was granted
 * [DAC] Improved the Privilege Type and Approval Rules lists to be sorted by name so that items are easier to find
+* [DAC] Fixed an issue where the Ledger Policy column migration was not applied to the latest version DB
+* [DAC] Fixed an issue where the Approval Rule menu in Ledger Management was not displayed when only the Database Ledger Policy Full Access permission was granted
 * [DAC] Improved the SQL Export Workflow so that SET statements for session configuration can be used together with SELECT
 * [DAC] Added a Tags-based filter parameter to the External API v2 Connection query
 * [DAC] Fixed an issue where Object fields inside arrays were exposed unmasked when querying with aggregate() in MongoDB and DocumentDB
@@ -60,7 +98,7 @@ November 30, 2026
 * [SAC] Fixed an issue where an existing Web SAC server session was terminated when an Agent signed in again
 
 
-### QueryPie 11.5.13 Release
+### QueryPie 11.6.11 Release
 
 November 20, 2026
 
@@ -94,41 +132,42 @@ November 20, 2026
     * CVE-2026-114945: Insufficient access control in the Java runtime could allow unauthorized modification of some data
     * CVE-2026-114946: Insufficient access control in the Java runtime could allow unauthorized modification or reading of some data
 
-### <br/>QueryPie 11.5.12 Release
+
+### QueryPie 11.6.10 Release
 
 November 03, 2026
 
 **Improvement**
 
 * [Common] Addressed Java runtime security vulnerability (CVE-2026-114820)
-    * CVE-2026-114820: A compromised root CA certificate included in the Java runtime trust store could undermine certificate validation trust in TLS communications that rely on that root CA
+    * CVE-2026-114820 : A compromised root CA certificate included in the Java runtime trust store could undermine certificate validation trust in TLS communications that rely on that root CA
 
-### <br/>QueryPie 11.5.11 Release
+### <br/>QueryPie 11.6.9 Release
 
-November 03, 2026
+October 29, 2026
 
 **Improvement**
 
 * [Common] Addressed Apache Tomcat and Java runtime security vulnerabilities
-    * CVE-2026-101356: Requests and responses could be mixed up during HTTP/2 asynchronous processing
-    * CVE-2026-101296: Incorrect passwords could be accepted in non-GSSAPI SASL authentication for JNDIRealm
-    * CVE-2026-93446: TLS 1.3 connections could intermittently fail
-    * CVE-2026-88041: Trailer information from a previous HTTP/2 request could leak into the next request
-    * CVE-2026-74049: Page processing could continue after a JSTL c:redirect instead of stopping
-    * CVE-2026-74048: The system could keep running in non-FIPS mode when FIPS activation fails
-    * CVE-2026-91403: Forged TLS certificate chains could be trusted due to the eMudhra intermediate CA private key leak
+    * CVE-2026-101356 : Requests and responses could be mixed up during HTTP/2 asynchronous processing
+    * CVE-2026-101296 : Incorrect passwords could be accepted in non-GSSAPI SASL authentication for JNDIRealm
+    * CVE-2026-93446 : TLS 1.3 connections could intermittently fail
+    * CVE-2026-88041 : Trailer information from a previous HTTP/2 request could leak into the next request
+    * CVE-2026-74049 : Page processing could continue after a JSTL c:redirect instead of stopping
+    *  CVE-2026-74048 : The system could keep running in non-FIPS mode when FIPS activation fails
+    * CVE-2026-91403 : Forged TLS certificate chains could be trusted due to the eMudhra intermediate CA private key leak
 
-### <br/>QueryPie 11.5.10 Release
+### <br/>QueryPie 11.6.8 Release
 
-November 03, 2026
+October 27, 2026
 
 **Improvement**
 
 * [Common] Fixed an issue where the Agent logged out because HTTP cookies were not synchronized after token refresh when creating new DB or SSH connections in Multi Agent
 
-### <br/>QueryPie 11.5.9 Release
+### <br/>QueryPie 11.6.7 Release
 
-November 03, 2026
+October 23, 2026
 
 **New Feature**
 
@@ -151,20 +190,20 @@ November 03, 2026
 
 **Improvement**
 
-* [Common] Fixed an issue where invalid authorization and Page not found errors occurred when a non-Owner administrator account viewed, modified, or synchronized IdP (Identity Providers) settings
 * [Common] Fixed an issue where exporting more than 2,000 Workflows from Audit Export failed immediately due to cursor length overflow
 * [Common] Fixed an issue where infinite loading occurred on the first page entry after login
 * [Common] Reverted the policy that overwrote SAC default tags during the initial synchronization
 * [Common] Improved the selection UX in large connection environments by providing a Picker with search and pagination on the connection selection screen
 * [Common] Improved the Multi Agent connection guide to display the actual local port in use and the SOCKS/TCP connection mode
 * [Common] Fixed a privilege escalation vulnerability where a user with only administrator role view permission could set administrator privileges
-* [DAC] Fixed an additional issue where ALTER statements in MySQL Ledger Policies were incorrectly treated as SQL Request approval targets
+* [DAC] Disabled the Custom JDBC Driver upload and usage feature by default to address a server-side code execution vulnerability
 * [DAC] Fixed an issue where executing an Oracle EDITIONABLE trigger split the SQL and created an INVALID trigger
 * [DAC] Fixed an issue where PostgreSQL connections through the Agent were considered invalid with pgjdbc 42.7.7 or later
 * [DAC] Improved DB Access History to record client and upstream termination reasons separately when a Proxy connection ends
 * [DAC] Fixed an issue where negative scale values of SAP HANA DECIMAL columns were displayed incorrectly
 * [DAC] Fixed an issue where the year in DAC Audit Reports was displayed incorrectly
 * [DAC] Fixed an issue where Unmasking exceptions were not applied on the new policy Proxy path for MongoDB
+* [DAC] Fixed an issue where sorting and pagination did not work in the Query Rules list
 * [DAC] Improved permission check latency and API CPU usage when executing queries in environments with many connections and permissions
 * [DAC] Improved DB Access Requests to be finally approved with the initial approval scope by removing partial approval
 * [DAC] Fixed an issue where DB Access Requests (Schema Level) were not submitted immediately after Resubmit
@@ -194,18 +233,23 @@ November 03, 2026
 * [KAC] Fixed an issue where the progress did not reach 100% when synchronizing GCP Cloud Provider Search Filters
 * [KAC] Fixed an issue where saving Request Audit failed when executing long kubectl exec commands
 * [KAC] Fixed an issue where the URL state was not synchronized when re-entering the KAC Web Client
-* [KAC] Fixed an issue where the list disappeared when navigating to the list page after opening a bottom tab in the KAC Web Client<br/>
+* [KAC] Fixed an issue where the list disappeared when navigating to the list page after opening a bottom tab in the KAC Web Client
 
-### QueryPie 11.5.8 Release
+
+### QueryPie 11.6.6 Release
 
 August 25, 2026
 
 **New Feature**
 
 * [Common] Added Audit log lookup and DAC operations APIs to External API V3 (beta)
+* [Common] Added integrated audit event lookup by user in User Timeline (beta)
 * [DAC] Added IAM authentication support for ElastiCache Connections synchronized through AWS Cloud Provider
 * [SAC] Added Policy-based control over clipboard use for RDP connections
 * [SAC] Added support for configuring session recording in SAC Policy
+* [MAC] Added support for configuring Forward Proxy usage for each MCP Server
+* [MAC] Added support for users to enter QueryPie Registered Credentials directly when connecting to an MCP Server
+* [MAC] Added Policy support for requiring users to enter a reason when using an MCP Server
 
 **Improvement**
 
@@ -246,25 +290,37 @@ August 25, 2026
 * [KAC] Fixed a declaredFeatures parsing error when viewing Node summaries for Kubernetes 1.36.1 Clusters
 * [KAC] Fixed missing default and Wide output columns in kubectl lookups through KAC Proxy
 * [KAC] Fixed deleted users remaining in the Users / Groups list for Roles
+* [AI Chat] Improved Audit Log recording for Context Management and configuration changes
+* [AI Chat] Improved QueryPie AI Agent so it can reference the current time
+* [MAC] Improved usability for masking Policy settings in MAC Policy YAML and the Policy UI
+* [MAC] Improved compatibility for scope and token response handling across MCP OAuth Providers
+* [MAC] Improved lookup performance and selection behavior on MCP Profile list and edit screens
+* [MAC] Improved handling stability for missing data in MCP Request Audit and SIEM integrations
+* [MAC] Added a warning before Tool initialization when MCP Server connection information changes
+* [MAC] Improved stability for saving and refreshing MCP Server Tool lists and displaying the default connection guide
+* [MAC] Improved UX for user MCP Server lists, Workflow request lists, and hidden MCP Roles
 
 
-### QueryPie 11.5.7 Release
+### QueryPie 11.6.5 Release
 
 July 2, 2026
-
 
 **New Feature**
 
 * [Common] Added display of licensed user count and users who accessed in the last 30 days within the license scope
+* [DAC] Added support for Databricks Connection, Web Editor, Agent/Agentless Proxy, policies, and audit logs
 * [DAC] Added Result Reuse option for Athena Connections
 * [DAC] Added ability to block SQL execution without WHERE clauses in SQL Editor and RDB targets
 * [DAC] Added support for collecting Label information during GCP Cloud SQL synchronization and using it as Cloud Provider filter tags
+* [DAC] Added license usage restriction by DB vendor
+* [DAC] Promoted Custom JDBC Vendor and Query Rule from beta to official features
 * [KAC] Added GCP Cloud Provider Tag-based synchronization
 * [KAC] Added YAML editing, local validation, and change Diff Review features in Web Client
+* [AI Chat] Integrated Skills management into the AI Chat workspace
+* [MAC] Added support for connecting OAuth MCP Servers that do not support DCR by using Client ID/Secret
 
 **Improvement**
 
-* [Common] Fixed a vulnerability where remaining SQLJob token-related code removed in 10.2.6 could be used in External API
 * [Common] Added attachments with expiring target details to SAC/DAC permission expiration notification emails
 * [Common] Added force option support to User Profile lookup and update External APIs
 * [Common] Improved API Token Allowed Zone changes to be refreshed immediately
@@ -272,6 +328,8 @@ July 2, 2026
 * [Common] Fixed User Not Found error when viewing Job execution history for deleted users
 * [Common] Improved Multi Agent token handling security
 * [Common] Improved client JavaScript bundle so unnecessary internal IP information is not included
+* [DAC] Improved Databricks connection stability, including Web Editor autocomplete, DataGrip connections, SSH settings, and LIMIT/OFFSET handling
+* [DAC] Fixed Databricks policy application and Agentless Agent JDBC URL handling errors
 * [DAC] Added PostgreSQL RETURNING statement support for data masking policies
 * [DAC] Improved Draft Workflow entry to show an error message when referencing a Connection without access permission
 * [DAC] Fixed intermittent JavaScript errors during DAC Audit filtering
@@ -287,6 +345,7 @@ July 2, 2026
 * [DAC] Fixed partition key column insert error in Impala
 * [DAC] Improved Redis Cluster read/write routing stability during SQL Request processing
 * [DAC] Fixed issue where unmasked fields were displayed as null in MongoDB Aggregate queries
+* [DAC] Improved Query Rule so string conditions containing spaces are evaluated as intended
 * [SAC] Improved the Add Account screen to query only required settings without unnecessary full configuration permissions
 * [SAC] Improved Windows Server Agent remote upgrades so they are not treated as failed in slow network environments
 * [SAC] Improved TACACS authentication processing logic
@@ -296,234 +355,203 @@ July 2, 2026
 * [KAC] Improved Kubernetes Web Client internal proxy communication path to fix connection issues in NLB environments
 * [KAC] Improved Kubernetes Web Client status display, error handling, and operational UX
 * [KAC] Fixed User Not Found error when deleting Role Assignment after deleting a user
+* [AI Chat] Improved MCP tool calls so users can choose approval-based execution or automatic execution mode
+* [MAC] Changed the default Transport to Streamable HTTP when creating MCP Servers
+* [MAC] Improved MAC Policy YAML to support allow and deny policy syntax together
+* [MAC] Improved MCP Server detail behavior so OAuth connection and Tool synchronization after Endpoint URL changes use the draft endpoint
+* [MAC] Fixed save errors after MCP Server token reset
+* [MAC] Fixed client error when viewing a Policy without a Tool list
+* [MAC] Improved the Request Audit detail screen so request contents can be checked in a consistent format
+* [MAC] Improved status display for the Include Payload option when Client Request Audit is disabled
+* [MAC] Improved scrolling and guide display on the MCP Server list and user page
+* [MAC] Fixed MCP Client authentication and registration flow errors for Claude Code, Cursor, and similar clients
 
 
-### QueryPie 11.5.6 Release
+### QueryPie 11.6.4 Release
+
+June 23, 2026
+
+**New Feature**
+
+* None
+
+**Improvement**
+
+* [Common] Fixed a vulnerability where remaining SQLJob token-related code removed in 10.2.6 could be used in External API
+
+### QueryPie 11.6.3 Release
 
 May 29, 2026
 
 
 **New Feature**
 
-* [Common] Expanded support for the SCIM 2.0 standard protocol, including PATCH and externalId support and reactivation of inactive users
-* [Common] Added External API V3 (beta) User APIs for creating, retrieving, updating, and deleting users; activating and deactivating users; resetting passwords; managing profiles, groups, and Allowed Zones; retrieving authentication settings; and synchronizing IdPs
-* [DAC] Added Vault-based Secret Store integration support for GCP Cloud Providers
+* [Common] Expanded support for the SCIM 2.0 standard protocol (including PATCH, externalId support, and inactive user reactivation)
+* [Common] Added External API V3 (beta) User API (supports user create/read/update/delete, activation/deactivation, password reset, profile/group/Allowed Zone management, authentication setting lookup, and IdP synchronization)
+* [DAC] Added Vault-based Secret Store integration support for GCP CloudProvider
 * [DAC] Added Secret Store integration support for BigQuery and Google Spanner Connections
-* [DAC] Added Secret Store Auth Type support when configuring a DB Jumphost (SSH Tunnel)
-* [DAC] Added RTA connection support for AWS DocumentDB Clusters
-* [SAC] Added authentication and Role change features in CLI
+* [DAC] Added Secret Store Auth Type support when configuring DB Jumphost (SSH Tunnel)
+* [DAC] Added RTA connection support for AWS DocumentDB Cluster
+* [DAC] Added AWS Secrets Manager authentication support for Custom JDBC Vendor
+* [DAC] Added TLS and properties configuration support for Custom JDBC Vendor
+* [DAC] Added Web Editor autocomplete support for Custom JDBC Vendor
+* [SAC] Added authentication and Role switching features in CLI
 * [SAC] Added Secret Store (Vault SSH CA) Auth Type for Jumphost server authentication
-* [KAC] Added External APIs for retrieving, creating, updating, and deleting K8s Cloud Providers
+* [KAC] Added External APIs to query, create, update, and delete K8s Cloud Providers
+* [MAC] Improved MCP Server create/edit UI and QueryPie Upstream Access Token masking
 
 **Improvement**
 
-* [Common] Improved configuration so User Agent download items can be hidden through environment variables
-* [Common] Fixed Audit Log Export creation errors
-* [Common] Improved Workflow submission so approvals can be separated by Connection Owner
-* [Common] Improved attribute-based Workflow approval rules and assignment methods
-* [Common] Added an option to disable Multi Agent GPU acceleration
-* [Common] Fixed issues related to password reuse for newly created users
-* [Common] Improved permission expiration notification emails to include environment information and details about expiring permissions
-* [DAC] Added the AWS ap-southeast-7 (Thailand) region to Cloud Provider synchronization regions
-* [DAC] Added Redis Username-based authentication support for reverse tunnels
+* [Common] Improved to allow User Agent download items to be hidden through environment variables
+* [Common] Fixed Audit Log Export creation error
+* [Common] Improved Workflow submission to allow separate approvals per Connection Owner
+* [Common] Improved Attribute-based Workflow approval rules and assignment method
+* [Common] Added option to disable Multi Agent GPU acceleration
+* [Common] Fixed issue related to password reuse for newly created users
+* [Common] Improved permission expiration notification emails to show environment information and detailed expiration targets
+* [DAC] Added AWS ap-southeast-7 (Thailand) region to Cloud Provider synchronization regions
+* [DAC] Added Redis Username-based authentication support for Reverse Tunnel
 * [DAC] Improved tunnel list sync speed after Headless Agent tunnel refresh
-* [DAC] Improved usability for UserName filtering and lookup on the DB Access Control Admin page
-* [DAC] Improved warning text and visibility for Auto Commit Off status
-* [DAC] Fixed schema-based access control permission check errors when using MySQL JSON_TABLE
-* [DAC] Fixed ClickHouse/Trino/Athena HTTP proxy connection failures when Proxy Protocol v2 is enabled on AWS NLB
-* [DAC] Improved BigQuery Connection settings synchronized with a Cloud Provider SA Key so the Service Account can be modified and retained
-* [DAC] Fixed issue where Proxy settings were automatically disabled in Redis Cluster mode for ElastiCache/Valkey, with a warning message displayed
-* [DAC] Fixed Athena autocomplete data creation issue
-* [DAC] Fixed Lost Connection issues when running large queries
-* [DAC] Fixed intermittent SQL Server connection issues after upgrading to 11.4.3
+* [DAC] Improved UserName filter/search usability on the DB Access Control Admin page
+* [DAC] Improved warning text and visibility for Auto Commit Off state
+* [DAC] Fixed Schema-based access control permission check error when using MySQL JSON_TABLE
+* [DAC] Fixed ClickHouse/Trino/Athena HTTP proxy connection failure when Proxy Protocol v2 is enabled on AWS NLB
+* [DAC] Improved BigQuery Connection settings synchronized with Cloud Provider SA Key so Service Account can be edited and retained
+* [DAC] Fixed issue where Proxy settings were automatically disabled in ElastiCache/Valkey Redis Cluster mode (warning message displayed)
+* [DAC] Fixed Athena autocomplete data generation issue
+* [DAC] Fixed Lost Connection issue when running large queries
+* [DAC] Fixed intermittent SQL Server connection issue after upgrading to 11.4.3
+* [DAC] Improved deployment image and driver management by separating the HBase Driver
+* [DAC] Improved Snowflake DML/SQL Request handling
 * [SAC] Added Seamless SSH support in Headless Agent
 * [SAC] Added MFA (OTP) authentication support for Internal DB in Headless Agent
-* [SAC] Improved Cloud Provider Auto Configuration so SSH Port and Tag can be edited
-* [SAC] Improved detailed lookup performance by tuning the server_policy_versions lookup query
-* [SAC] Improved security of command blocking messages
+* [SAC] Improved Cloud Provider Auto Configuration to allow SSH Port and Tag editing
+* [SAC] Improved detail lookup performance by tuning the server_policy_versions query
+* [SAC] Improved security of command block messages
 * [SAC] Fixed issue where RDP sessions were blocked when manually entered account passwords needed to be changed
+* [SAC] Improved Seamless SSH CLI MFA authentication messages
 * [KAC] Added Auto Configuration Upon Synchronization (Tag) support during initial K8s Cloud Provider synchronization
+* [KAC] Improved KAC Web Client (beta) to preserve task state and perform operational tasks more reliably
 
 
-### QueryPie 11.5.5 Release
+### QueryPie 11.6.2 Release
 
 April 21, 2026
 
 
 **New Feature**
 
-* [DAC] Added permission control for Audit Log viewing
+* [DAC] Added access control for Audit Log lookup
 * [DAC] Added ClickHouse HTTPS connection support
-* [DAC] Added Cubrid support (policy application and Proxy not supported).
-* [SAC] Added support for viewing Server Policy details and an API for retrieving a single policy
+* [DAC] Added Custom JDBC Vendor configuration file upload, Driver Class auto-detection, Vault integration, and Firebird-family vendor support
+* [DAC] Added Cubrid support (policy application and Proxy are not supported. However, when ANSI QSI is enabled, policy application is partially available within the parser's supported scope.)
+* [SAC] Added single Server Policy lookup API
 * [KAC] Added KAC Web Client (beta)
+* [MCP] Added tools to query DAC/SAC/KAC audit logs through MCP
+* [AI Chat] Added ability to view analysis results as charts
+* [AI Chat] Improved integration to use the work context of SQL Editor and KAC Web Terminal
 
 **Improvement**
 
-* [Common] Improved attribute-based Workflow approval processing
+* [Common] Improved Attribute-based Workflow approval processing
 * [Common] Improved email display in approval documents to distinguish approvers with the same name
 * [Common] Improved exception handling for Approval Expiration Job
 * [Common] Improved password change flow for users with expired passwords in Admin Page Access Control environments
-* [Common] Improved error messages when duplicate permissions are held during SQL Request processing
+* [Common] Improved error messages when duplicate permissions exist during SQL Request handling
+* [Common] Improved response information exposure, Cache-Control, and possibility of viewing other users' Requests for security review response
+* [DAC] Added setting for default number of rows queried in the Data Tab
+* [DAC] Improved required input indicators for Query Rule UI and ShardingSphere Connection creation
 * [DAC] Improved display of deleted Connection information in Workflow approval history
-* [DAC] Addressed DB Access History query errors and improved stability
 * [DAC] Improved table name display when creating SQL Export Requests
-* [DAC] Added an option to disable Start On Approval
+* [DAC] Added Start On Approval disable option
+* [DAC] Improved table search highlighting
 * [DAC] Applied utf8mb4 charset to the DML Snapshot DB for new installations
-* [DAC] Improved MongoDB insertMany parsing errors
-* [DAC] Fixed SHOW CREATE VIEW permission error when querying Impala VIEWs
+* [DAC] Fixed issue where DML Snapshot could be turned off for Connections with Ledger policies
+* [DAC] Fixed External API SQL Request call error when forced DML approval is used
+* [DAC] Improved DB Access History lookup errors and stability
+* [DAC] Improved MongoDB insertMany parsing error
+* [DAC] Fixed SHOW CREATE VIEW permission error when querying Impala VIEW
+* [DAC] Fixed expired password change error for MySQL host-specified accounts
+* [DAC] Improved writer instance routing issue when using DocumentDB Reader endpoint
 * [DAC] Improved SSH Tunneling connection stability
-* [DAC] Fixed issue where DML Snapshot could be turned OFF on connections with Ledger policies
-* [DAC] Fixed External API SQL Request call error when using forced DML approval
-* [DAC] Fixed expired password change error for MySQL host-specific accounts
-* [DAC] Improved issue where DocumentDB Reader endpoints were routed to Writer instances
-* [SAC] Improved UI display at the bottom of the left server list in Web Editor
+* [DAC] Improved password input handling for ClickHouse No TLS connections
+* [DAC] Improved Custom JDBC Vendor icon refresh display
+* [SAC] Improved new session creation stability by fixing the cause of port exhaustion in Reverse Tunnel Agent
+* [SAC] Improved lower UI display in the Web Editor left server list
 * [SAC] Improved keyboard-interactive access
-* [SAC] Improved stability of new session creation by fixing the cause of port exhaustion in the reverse tunnel agent
+* [KAC] Improved audit information so user requests from KAC Web Client (beta) can be distinguished in Request Audit
+* [KAC] Stabilized and improved usability of KAC Web Client (beta)
+* [MAC] Improved MCP Servers and Role detail screen usability
 
 
-### QueryPie 11.5.4 Release
+### QueryPie 11.6.1 Release
 
-March 20, 2026
-
-
-**New Feature**
-
-* [DAC] Workflow SQL Execution Request Draft save/view/edit/submit functionality and External API support
-* [DAC] SAP HANA Web Editor Auto Commit ON/OFF feature support
-* [DAC] SAP HANA procedure/function block syntax support
-* [DAC] Added Trino UNNEST syntax support
-* [DAC] Added Trino datasource Kerberos authentication support
-* [KAC] Added Vault Secret Store integration for GCP Cloud Provider and GKE Connection
-
-
-**Improvement**
-
-* [Common] Fixed issue where agent terminated during Google Workspace SAML login on Multi Agent (macOS)
-* [Common] Fixed issue where session disconnected when pressing arrow keys in SSH shell
-* [DAC] Fixed impersonation error due to unhandled X-Trino-Original-User header in Trino JDBC 426+ environment
-* [DAC] Fixed intermittent "The request is already executed" / Aborted error in Legacy policy-based SQL Request Workflow
-* [DAC] Fixed issue where unmasking permission was not properly applied when exporting JOIN/Expression columns
-* [DAC] Fixed startup failure due to unnecessary HTTPS certificate loading in Impala TCP binary mode
-* [DAC] Fixed issue where same session became unresponsive after Syntax error occurred in Vertica
-* [DAC] Improved metadata query executed during Trino proxy connection
-* [DAC] Fixed missing CREATE statement permission verification in Trino schema access control
-* [DAC] Improved minWritableBytes error when querying SAP HANA BLOB type
-* [DAC] Fixed IndexOutOfBoundsException occurring during Cloud Provider synchronization
-* [DAC] Fixed issue where session was interrupted or failed during large file processing when executing MySQL LOAD DATA LOCAL INFILE
-* [DAC/SAC] Fixed issue where Port Forwarding was not properly maintained when using NOVA Reverse Tunnel, causing remote DB connection failure
-* [SAC] Fixed code signing certificate compatibility issue during Windows Server Agent remote update
-* [SAC] Improved kubectl command exception handling
-
-
-### QueryPie 11.5.3 Release
-
-February 27, 2026
-
-
-**Improvement**
-
-* [Common] Fixed issue where emails continued to be sent even after disabling Workflow notifications in Email Integration
-* [Common] Fixed sync failure issue due to resource path case mismatch during Azure VM Cloud Provider synchronization
-* [DAC/SAC] Fixed zombie session accumulation and port exhaustion issue due to missing keepalive in Reverse Tunnel
-* [DAC] Fixed issue where Redis Cluster connection via Reverse Tunnel was not possible
-* [DAC] Fixed Impala connection failure issue via Agent Proxy
-
-
-### QueryPie 11.5.2 Release
-
-February 11, 2026
-
-
-**Improvement**
-
-* [SAC] Added locked file handling logic when upgrading Server Agent 10.2.x legacy
-* [SAC] Fixed Server Agent auto-update signature verification logic
-* [SAC] Fixed Server Agent code signing verification logic
-
-
-### QueryPie 11.5.1 Release
-
-January 22, 2026
+March 23, 2026
 
 
 **New Feature**
 
-* [Common] License MCP Feature added
-* [DAC] Added Select Audit Snapshot feature to save complete SELECT query results to S3 (Advanced only)
-* [DAC] Implemented schema-based access control Workflow Audit Log Export
-* [DAC] Added Stateful Session management feature for MCP
-* [DAC] Added Spanner Batch DML request processing support
-* [SAC] Added IP selection feature to RDP Server Agent Host column
-* [SAC] Added feature to save complete list of Server Agent unicast addresses to DB
-
+* [DAC] Added temporary draft saving for Workflow SQL Execution Requests and External API integration support
+* [DAC] Added Trino data source Kerberos authentication support
+* [DAC] Added HANA Web Editor Auto Commit ON/OFF and HanaScriptParser-based block syntax handling support
+* [KAC] Added Vault-based GCP Cloud Provider and GKE integration support
+* [AI Chat] Added AI Chat Audit menu and Export support
+* [AI Chat] Added feature to integrate DAC SQL Editor context with AI Chat
+* [MAC] Added MCP Access Control feature to establish MCP Servers, Access Control, and Role management foundation
 
 **Improvement**
 
-* [Common] Added /userinfo API for Access Token expiration time inquiry
-* [Common] Applied mandatory authentication to GetEnvironment, GetKacProxyEnvironment API
-* [Common] Fixed error when designating a substitute approver
-* [Common] Addressed System.Text.Json (CVE-2024-30105) and System.Text.Encodings.Web (CVE-2021-26701) vulnerabilities
-* [DAC] Added searchFilters option to CloudProvider External API
-* [DAC] Improved to record tables inside subqueries in Query Audit
-* [DAC] Improved JDBC Connection Dispose stability and added Connection status check
-* [DAC] Improved JDBC Connection Dispose stability to resolve APP server memory overload issue and added ExecutionPipeline Connection null check
-* [DAC] Added force termination and Connection status check when stopping Redshift
-* [DAC] Fixed issue occurring when using export request with query using WITH clause in Impala via Workflow
-* [DAC] Fixed ClickHouse proxy connection error
-* [DAC] Fixed issue where tags were not displayed in DB Policy Exception
-* [DAC] Improved Privilege type column header to be sortable by click in DB Access Request in Workflow
-* [SAC] Fixed Windows Server Remote Desktop connection termination due to RDP session time overflow
-* [SAC] Added Headless Agent automatic re-authentication support
-* [SAC] Improved Server Agent behavior to resolve MCCS redundancy Windows Server communication failure issue
+* [Common] Fixed error when running `migrate.sh list` in new installation environments
+* [Common] Improved OAuth Client Application to manage scopes, redirect URLs, and registration information more flexibly
+* [Common] Improved exposure of detailed internal information in login error responses
+* [Common] Added setting to apply Secure attribute so login session cookies are sent only over secure connections in HTTPS environments
+* [DAC] Improved Query Rule UI and safeguards - organized ALTERNATE_ANALYSIS naming, improved create/update UX
+* [DAC] Expanded Selectable QSI - show verified vendors first, allow vendors without QSI, and enhance syntax support for CREATE/UNNEST/Trino/HANA
+* [DAC] Improved Custom JDBC Vendor - added Kerberos additional authentication, icon and limit style, Object info data tab, and SQL Editor compatibility
+* [DAC] Fixed masking exemption permission application error when exporting JOIN query and Expression columns
+* [DAC] Improved SQL handling stability by data source such as Trino, Impala, Vertica, and SAP HANA
+* [DAC] Improved exception permission expiration handling so SQL execution flow remains stable even after Policy Exception expires
+* [DAC] Improved Query Audit search behavior to accurately query audit logs with table(s) filter
+* [SAC] Fixed issue where sessions ended when arrow keys were entered in SSH shell
+* [SAC] Improved Command Detection exception handling when using kubectl commands
+* [KAC] Improved Activity Log display and roleset key reissue behavior during Vault and GKE integration
+* [KAC] Fixed missing namespace permission check for cluster-scoped Kubernetes resources
+* [AI Chat] Improved AI Chat Audit permissions, time display, filtering, and chat result screen navigation stability
+* [MAC] Fixed bugs related to MCP reauthentication and Access Control
 
 
-### QueryPie 11.5.0 Release
+### QueryPie 11.6.0 Release
 
-December 15, 2025
+February 13, 2026
 
 
 **New Feature**
 
-* [Common] Email notification functionality for privilege expiration (Deactivated) added
-* [Common] Logging functionality for access attempts from unauthorized IPs added
-* [DAC] Google Spanner policy and Proxy support
-* [DAC] ClickHouse policy and Proxy support
-* [DAC] Vertica Proxy support
-* [DAC] Schema access control implementation and approval request integration
+* [Common] AI Chat basic functionality added (including MCP Tool invocation and conversation history management support)
+* [DAC] AWS Secrets Manager integration support - Secret Store functionality added to automatically retrieve DB connection passwords from AWS Secrets Manager
+* [DAC] Query Rule functionality added - support for configuring ALLOW/DENY/SKIP filtering rules based on SQL query patterns
+* [DAC] Custom JDBC Vendor added - support for uploading custom JDBC drivers and managing Custom JDBC Configurations, with ANSI SQL level query analysis support
 
 
 **Improvement**
 
-* [Common] Display Name display improvement when using SAML authentication
-* [Common] MFA application improvement for Identity Provider
-* [Common] Admin Role - Database Access Control Read-only permission added
-* [Common] DB Access Request Connection Owner selection improvement in Workflow Approval Rule
-* [Common] Invalid license handling improvement
-* [Common] API Docs required field display improvement
-* [Common] Fixed issue where Multi Agent retried connection with expired token
-* [Common] Current IP address display on IP access restriction screen
-* [Common] Fixed Lock wait timeout error when attempting login during Dry run in IdP settings
-* [DAC] Execution Status improvement when approver rejects SQL Request, SQL Export Request
-* [DAC] Exception Management workflow privilege detail status management improvement
-* [DAC] Table name display improvement in Web Editor Import popup window
-* [DAC] Query Audit Label display fix when querying MongoDB Ledger Table
-* [DAC] Display method fix when executor cancels in Urgent mode in Workflow
-* [DAC] Error handling improvement when MySQL connection has no account information (Id/Password)
-* [DAC] Column information update improvement when changing sheets in Excel Import
-* [DAC] Max Display Rows setting behavior improvement
-* [DAC] Handling improvement when MongoDB masking target field is Array
-* [DAC] PostgreSQL Prepare Statement Integer Null Parameter handling improvement
-* [DAC] Proxy Usage validation strengthening when Redis Cluster is enabled
-* [DAC] Modified to allow multiple tag selection in DB Policy Exception Request
-* [DAC] Fixed issue where JDBC.NET Process did not terminate when Engine abnormally terminated
-* [DAC] Fixed error occurrence issue when importing PostgreSQL/Redshift
-* [DAC] Private certificate support when connecting Trino with TLS
-* [DAC] Excluded expired users from Connection Accessible Users list
-* [DAC] Improvement to allow reusing previous reason when entering reason in Web Editor
-* [DAC] MongoDB / DocumentDB Data Tab page size limited to 100
-* [DAC] Fixed issue where Ledger was not recorded in Query Audit when executing Ledger Workflow
-* [DAC] Password change UI support when Vertica password expires
-* [DAC] Fixed issue where table alias was not properly analyzed in DELETE FROM table statement
-* [SAC] Prohibited command behavior improvement - history edit case handling
-* [SAC] Session Monitoring menu location change and Server Monitoring Full Access permission added
+* [Common] OAuth Client management improvement - scope selection, multiple redirect URLs, detail page introduction, and DCR endpoint type stability enhancement
+* [Common] Fixed issue where emails were sent even when Email Integration workflow notification was disabled
+* [Common] Fixed issue where qpctl command was not found due to non-existent /usr/local/bin directory during macOS Multi-Agent installation
+* [DAC] MySQL LOAD DATA LOCAL INFILE large file processing improvement
+* [DAC] Unnecessary metadata query improvement during Trino proxy connection
+* [DAC] Resolved SAP HANA SECONDDATE error caused by Julian/Gregorian calendar difference
+* [DAC] Aborted status check in SQL Request Workflow - fixed duplicate execution bug caused by singleton object contamination
+* [DAC] Policy support added for PostgreSQL RETURNING clause
+* [DAC] Fixed minWritableBytes error when querying SAP HANA BLOB type columns
+* [DAC] Changed SAP BTP Web Editor comment style to ANSI SQL
+* [DAC] Fixed missing Audit Log recording for Web Editor context menu DDL operations (Truncate/Drop/Rename)
+* [DAC] Fixed issue where logs were duplicated by the number of WHERE conditions in Policy Audit Log
+* [DAC] Reverse Tunnel Server Redis TLS support and cluster mode auto-detection improvement
+* [DAC] Fixed inability to connect to Redis Cluster through Reverse Tunnel
+* [DAC] Improved to display clear error message when HTTPS certificate is not configured
+* [DAC] Fixed issue where Workflow Tag Display feature was not shown when New DAC Policy Management was disabled
+* [SAC] Server Agent code signing verification logic improvement - certificate change compatibility secured
+* [SAC] Fixed issue where VMs were missing due to resource path case mismatch during Azure Cloud Provider synchronization
+* [SAC] Fixed IndexOutOfBoundsException issue during Cloud Provider synchronization
+* [WAC] Key Pair validation logic added when uploading Root CA Certificate
