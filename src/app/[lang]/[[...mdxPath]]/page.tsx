@@ -4,10 +4,10 @@ import { Metadata } from 'next';
 import fs from 'fs';
 import path from 'path';
 import { getCanonicalUrl } from '@/lib/get-canonical-url';
+import { documentLocales, getDocumentLanguages } from '@/lib/document-alternates';
 import { buildOgMetadata } from '@/lib/og-metadata';
 
 export async function generateStaticParams() {
-  const locales = ['en', 'ja', 'ko']; // Same as next.config.mjs
   const basePath = path.resolve('src', 'content'); // Content folder base path
 
   const paramsList: { lang: string; mdxPath: string[] }[] = [];
@@ -42,7 +42,7 @@ export async function generateStaticParams() {
   }
 
   // Search mdx files by locale
-  for (const locale of locales) {
+  for (const locale of documentLocales) {
     const localeDir = path.join(basePath, locale);
     if (fs.existsSync(localeDir)) {
       const mdxFiles = findMdxFiles(localeDir);
@@ -72,7 +72,7 @@ export async function generateMetadata(props: {
   // Generate canonical URL
   const canonicalUrl = await getCanonicalUrl(params);
 
-  // OG 이미지 메타데이터 생성
+  // 문서와 공유 미리보기에 같은 설명을 사용합니다.
   const ogMetadata = buildOgMetadata(metadata, mdxPath, lang);
 
   return {
@@ -80,6 +80,7 @@ export async function generateMetadata(props: {
     alternates: {
       ...metadata.alternates,
       canonical: canonicalUrl,
+      languages: await getDocumentLanguages(mdxPath, lang),
     },
     ...ogMetadata,
   };

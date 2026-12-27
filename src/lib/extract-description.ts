@@ -5,7 +5,10 @@ import path from 'path';
  * MDX 파일의 경로를 resolve 합니다.
  * mdxPath + '.mdx' 파일이 없으면 index.mdx를 시도합니다.
  */
-function resolveMdxFilePath(mdxPath: string[], lang: string): string | null {
+export function resolveMdxFilePath(mdxPath: string[], lang: string): string | null {
+  if ([lang, ...mdxPath].some(segment => !segment || segment === '.' || segment === '..' || /[/\\]/.test(segment))) {
+    return null;
+  }
   const basePath = path.resolve('src', 'content');
   const filePath = path.join(basePath, lang, ...mdxPath) + '.mdx';
 
@@ -65,13 +68,18 @@ export function extractDescriptionFromMdx(
   // Single-line: import ... from '...' or import '...'
   text = text.replace(/^import\s+.*$/gm, '');
 
+  // 코드, 표, 구분선은 제외하고 Callout 안의 안내 문장은 유지합니다.
+  text = text.replace(/^```[^\n]*\n[\s\S]*?^```[ \t]*$/gm, '');
+  text = text.replace(/^[ \t]*(?:\|.*|[-_*]{3,}[ \t]*)$/gm, '');
+  text = text.replace(/<\/?Callout\b[^>]*>/g, '');
+
   // 3. 모든 heading 제거 (#, ##, ### 등)
   text = text.replace(/^#{1,6}\s+.+$/gm, '');
 
   // 4. JSX/HTML 태그 제거 (멀티라인 포함)
   // Self-closing 태그
   text = text.replace(/<[^>]+\/>/g, '');
-  // 블록 태그 (Callout, figure 등)
+  // 블록 태그 (figure, table 등)
   text = text.replace(/<(\w+)[^>]*>[\s\S]*?<\/\1>/g, '');
   // 남은 태그
   text = text.replace(/<[^>]+>/g, '');
@@ -82,27 +90,25 @@ export function extractDescriptionFromMdx(
   // 6. Markdown 링크는 텍스트만 유지
   text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 
-  // 7. Bold, Italic, Code 마커 제거하되 텍스트는 유지
+  // 7. 목록의 * 기호를 강조 마커보다 먼저 제거합니다.
+  text = text.replace(/^[ \t]*[-*]\s+/gm, '');
+  text = text.replace(/^[ \t]*\d+\.\s+/gm, '');
+
+  // 8. Bold, Italic, Code 마커 제거하되 텍스트는 유지
   text = text.replace(/\*\*([^*]+)\*\*/g, '$1');
   text = text.replace(/\*([^*]+)\*/g, '$1');
   text = text.replace(/`([^`]+)`/g, '$1');
-
-  // 8. 리스트 마커 제거
-  text = text.replace(/^[\s]*[-*]\s+/gm, '');
-  text = text.replace(/^[\s]*\d+\.\s+/gm, '');
+  text = text.replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
 
   // 9. 여러 줄바꿈을 하나로, 공백 정리
   text = text.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
 
-  // 10. 빈 문자열이면 반환
-  if (!text) {
-    return '';
-  }
+  if (text.length <= maxLength) return text;
 
-  // 11. maxLength 이내로 truncate (OG 이미지에서 CSS line-clamp로 처리하므로 여유있게 설정)
-  if (text.length <= maxLength) {
-    return text;
-  }
-
-  return text.substring(0, maxLength);
+  // 문장이 길면 단어 중간에서 끊지 않고, 공백이 없는 언어는 글자 수로 제한합니다.
+  const excerpt = Array.from(text).slice(0, maxLength - 1).join('');
+  const sentenceEnd = Math.max(excerpt.lastIndexOf('. '), excerpt.lastIndexOf('。'));
+  if (sentenceEnd >= maxLength / 2) return excerpt.slice(0, sentenceEnd + 1);
+  const space = excerpt.lastIndexOf(' ');
+  return (space > maxLength * 0.8 ? excerpt.slice(0, space) : excerpt) + '…';
 }
