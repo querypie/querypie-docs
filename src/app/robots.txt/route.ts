@@ -7,7 +7,7 @@ export async function GET() {
     const baseUrl = await getBaseUrl();
     return new NextResponse(`User-agent: *
 Allow: /
-
+Allow: /_next/static/
 Disallow: /_next/
 Disallow: /api/
 
